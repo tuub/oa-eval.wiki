@@ -18,17 +18,17 @@ Most steps described here can be done manually. We recommend using [OpenRefine](
 * after adding/correcting DOIS: search/filter for duplicates in column `DOI` (recommend to use OpenRefine!)
 
 
-# Enrichment/ Processing to achieve better evaluation results
+# Enrichment/Processing to achieve better evaluation results
 
 ## document types
 
-* Data from InSpec? InSpec indexes arXiv. If you want to evaluate OA status for *published* articles only you might want to exclude preprints from your list of articles (search/filter for "arXiv" in column `journals`)
+* Data from InSpec? InSpec indexes arXiv. If you want to evaluate OA status for *published* articles only, you might want to exclude preprints from your list of articles (search/filter for "arXiv" in column `journals`)
 * In some databases you cannot exclude article types such as 'Editorial', 'Correction', 'Reply to' etc. Decide which kind of article types should be excluded (search/filter for respective trigger words in column `title`)
 
 ## journals, publisher
 
 * Names for journals and publishers are included as indexed in the databases (note: for Gold OA journals the publisher name is replaced by the name as indexed in DOAJ).
-* Consider to normalizes values if you want to evalutate the number of journals, top journals, the number of publishers, top publishers etc.
+* Consider normalizing values if you want to evalutate the number of journals, top journals, the number of publishers, top publishers etc.
 * Filter columns `journal`, `publisher` for empty cells; look-up ISSNs in library catalogue to add journal and/or publisher names (e.g. [ZDB](http://zdb-katalog.de), [EZB](http://ezb.uni-regensburg.de), [WorldCat](http://worldcat.org)).
 * Some publishers have multiple names/imprints: Consider to add a new column (e.g. "publisher group") and match different imprints to the respective group (e.g. Springer Nature -> Nature Publishing Group, Springer, Springer Berlin, Springer-VDI Verlag, ...)
 
@@ -50,14 +50,14 @@ To detect articles that might not match your own definition of hybrid (e.g. unde
 
 ### Open Access license
 
-To our knowledge Unpaywall reuses license from Crossref (Crossref element `license`. Some publishers have submitted license information in a field other than `license` when registering article DOIs (e.g. Crossref element `assertion`). To identify further articles that were published under an open license you could query [Crossref](http://api.crossref.org) and filter for relevant license URLs (e.g. search for "creativecommons.org" in JSON response). 
-If further openly licensed articles are detected edit status in column `OA-Status`.
+To our knowledge Unpaywall reuses licenses from Crossref (Crossref element `license`). Some publishers have submitted license information in a field other than `license` when registering article DOIs (e.g. Crossref element `assertion`). To identify further articles that were published under an open license you could query [Crossref](http://api.crossref.org) and filter for relevant license URLs (e.g. search for "creativecommons.org" in JSON response). 
+If further openly licensed articles are detected, edit status in column `OA-Status`.
 
 ## APC costs
 
-To get a rough estimate of APC costs the APC value from DOAJ is included in the list. To convert the different currencies in Euro use a common exchange rates platform (e.g. [xe.com](https://www.xe.com/)). When evaluating articles published a few years ago, it is advisable to take historical exchange rates into account (e.g. [Current and Historical Rate Tables from xe.com](https://www.xe.com/currencytables/)
+To get a rough estimate of APC costs the APC value from DOAJ is included in the list. To convert the different currencies to Euro use a common exchange rates platform (e.g. [xe.com](https://www.xe.com/)). When evaluating articles published a few years ago, it is advisable to take historical exchange rates into account (e.g. [Current and Historical Rate Tables from xe.com](https://www.xe.com/currencytables/)).
 
-## Corresponding authors
+## corresponding authors
 
 ### 
 
@@ -72,11 +72,11 @@ The python script can analyze data for several institutions. But: The matching r
 The python script might have missed some affiliation information. To identify further articles with corresponding author from your institution(s) try:
 
 1. in column `found name variant`: filter for "None" 
-2. in column `email` search for relevant email domains (e.g. ""tu-berlin.de"")
+2. in column `email` search for relevant email domains (e.g. "tu-berlin.de")
 3. check entry in column `corresponding author` or check article manually
-4. update info in column `found name variant` if corresponding author from your institution was verifie
+4. update info in column `found name variant` if corresponding author from your institution was verified
 
 
 # Cleaning if you plan to share data
 
-Email addresses might be included in several columns (`affiliations`, `all identified name variants`, `corresponding author`, `e-mail`). Consider to anonymize them if you plan to share data within institution or publish data, e.g. open Spreadsheet in LibreOffe and search/replace: `search: ([a-z0-9._%+-]*@)` and `replace: xxx@`.
+Email addresses might be included in several columns (`affiliations`, `all identified name variants`, `corresponding author`, `e-mail`). Consider anonymizing them if you plan to share data within institution or publish data, e.g. open Spreadsheet in LibreOffe and search/replace: `search: ([a-z0-9._%+-]*@)` and `replace: xxx@`.
