@@ -71,11 +71,13 @@ The python script can analyze data for several institutions. But: The matching r
 
 The python script might have missed some affiliation information. To identify further articles with corresponding author from your institution(s) try:
 
-1. in column `found name variant`: filter for "None" 
-2. in column `email` search for relevant email domains (e.g. "tu-berlin.de")
+1. In column `found name variant`: filter for "None". If the script can't find your institution(s) among the ones listed as affiliations, this might be due to spelling errors or you might find a new name variant/abbreviation for your institution. This is also an easy way to identify articles that have been falsely included in the analysis: Some databases search for affiliations across all indexed fields, e.g. a search for "Freie Universität Berlin" will find all articles published in journals that are hosted by this university.  
+2. in column `email`: search for relevant email domains (e.g. "tu-berlin.de")
 3. check entry in column `corresponding author` or check article manually
 4. update info in column `found name variant` if corresponding author from your institution was verified
 
+A quick note on corresponding authors: Many databases clearly identify the corresponding author, but some do not. In those cases we use the first author as corresponding author. You can find more information on this in the manual or in 
+[an analysis we did in 2017](http://doi.org/10.5281/zenodo.999482).
 
 # Cleaning if you plan to share data
 
