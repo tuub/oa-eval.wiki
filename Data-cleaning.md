@@ -81,4 +81,4 @@ A quick note on corresponding authors: Many databases clearly identify the corre
 
 # Cleaning if you plan to share data
 
-Email addresses might be included in several columns (`affiliations`, `all identified name variants`, `corresponding author`, `e-mail`). Consider anonymizing them if you plan to share data within institution or publish data, e.g. open Spreadsheet in LibreOffe and search/replace: `search: ([a-z0-9._%+-]*@)` and `replace: xxx@`.
+Email addresses might be included in several columns (`affiliations`, `corresponding author`, `e-mail`). Consider anonymizing them if you plan to share data within institution or publish data, e.g. in OpenRefine (`Edit cells` -> `Transform` -> `value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")`) or open Spreadsheet in LibreOffe and search/replace (`search: ([a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@)` and `replace: xxx@`).
