@@ -40,6 +40,8 @@ The python scripts queries Unpaywall and extracts data for what Unpaywall consid
 
 To detect further OA versions on repositories it is recommended to query Unpaywall and search for `repository` entries in `oa_locations` (recommended to use OpenRefine).
 
+As of September 2018 Unpaywall may flag an OA version from a publisher (seemingly if not distributed via the usual publisher journal domain) as `repository` version (examples detected for Springer, Elsevier, BMJ). You may want to check your identified `repository` items for e.g. ".com" and verify the status manually (beware that some institutions use host services with a .com domain for their institutional repository).
+
 ### exclude gratis OA
 
 To detect articles that might not match your own definition of hybrid (e.g. under open license from publisher website):  
@@ -50,7 +52,7 @@ To detect articles that might not match your own definition of hybrid (e.g. unde
 
 ### Open Access license
 
-To our knowledge Unpaywall reuses licenses from Crossref (Crossref element `license`). Some publishers have submitted license information in a field other than `license` when registering article DOIs (e.g. Crossref element `assertion`). To identify further articles that were published under an open license you could query [Crossref](http://api.crossref.org) and filter for relevant license URLs (e.g. search for "creativecommons.org" in JSON response). 
+To our knowledge Unpaywall reuses license info from Crossref (Crossref element `license`). Some publishers have submitted license information in a field other than `license` when registering article DOIs (e.g. Crossref element `assertion`). To identify further articles that were published under an open license you could query [Crossref](http://api.crossref.org) and filter for relevant license URLs (e.g. search for "creativecommons.org" in JSON response). 
 If further openly licensed articles are detected, edit status in column `OA-Status`.
 
 ## APC costs
@@ -81,4 +83,16 @@ A quick note on corresponding authors: Many databases clearly identify the corre
 
 # Cleaning if you plan to share data
 
-Email addresses might be included in several columns (`affiliations`, `corresponding author`, `e-mail`). Consider anonymizing them if you plan to share data within institution or publish data, e.g. in OpenRefine (`Edit cells` -> `Transform` -> `value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")`) or open Spreadsheet in LibreOffe and search/replace (`search: ([a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@)` and `replace: xxx@`).
+Email addresses might be included in several columns (`affiliations`, `corresponding author`, `e-mail`). Consider anonymizing them if you plan to share data within institution or publish data, e.g. in OpenRefine or LibreOffe.
+
+OpenRefine:
+```
+For respective column: Edit cells
+Transform
+value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")
+```
+Libre Office
+``` 
+search: ([a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@)
+replace: xxx@
+```
