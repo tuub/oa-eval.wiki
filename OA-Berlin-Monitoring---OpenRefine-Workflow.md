@@ -48,7 +48,7 @@ CODE xyz
 
 * DOI-Registry: Über `https://doi.org/doiRA/{DOI}` lässt sich prüfen, ob eine DOI und wenn ja von welcher DOI-Registry-Agency sie registriert wurde. (Abfrage kann bei ca. 10.000 DOIs eine Weile dauern :coffee: ; vgl. [Dokumentation zentraler DOI-Resolver](https://www.doi.org/doi_handbook/5_Applications.html#5.2))
 
-**DOI** -> Edit column -> Add column based on this column -> Spaltenname: **doiRA**
+**DOI** -> Edit column -> Add column based on this column -> **doiRA**
 
 ```python
 import urllib2
@@ -98,3 +98,95 @@ if ra:
 **title** -> Facet -> Customized facets -> Duplicates facet => Sort by: count
 
 * Für positive Fälle im Anschluss bibliografische Angaben prüfen, doppelte Einträge mit den unvollständigeren Angaben markieren ("star" oder "flag") + in 'edit' Notiz anlegen 'delete (duplicate)'
+
+## Unpaywall abfragen + auslesen
+
+## Crossref abfragen
+
+* Wurde in vergangenen Jahren abgefragt, um Angaben zu freier Lizenz zu bekommen (wichtig für OA-Status) bzw. fehlende Einträge zu Verlag/Journal zu ergänzen.
+* Zunächst nur Daten holen, auslesen folgt... 
+* für API-Aufruf Mailadresse ergänzen! (dann geht Abfrage schneller, vgl.  [Doku](https://github.com/CrossRef/rest-api-doc#good-manners--more-reliable-service)
+
+**DOI** -> Edit column -> Add column by fetching URLs... -> **CR**
+
+* **Wichtig**: `On Error: store error`
+* **Wichtig**: Throttle delay 10 ms
+
+```
+'https://api.crossref.org/works/' + value + '?mailto=openaccess@ub.tu-berlin.de'
+```
+
+## APC: exchange rate
+
+xe.com
+
+
+## Lizenzangaben
+
+### Hilfsspalten + Konsolidieren
+
+* Spalte 'license' enthält nach Python-Skript vorerst Lizenzangaben aus DOAJ und erster Unpaywall-Abfrage (via Skript). Quelle konnte man bisher gut unterscheiden: in DOAJ Kurzform in Großbuchstaben (z.B. "CC BY"), in Unpaywall Kurzform in Kleinbuchstaben (z.B. "cc-by"); zudem gibt es in Spalte 'notes' Hinweise (etwa "Identified via DOAJ"). Später ist es hilfreich, die Quelle für Lizenz separat sehen zu können -> neue (leere) Spalte anlegen:
+
+**Index** -> Edit column -> Add column based on this column -> Spaltenname: **license source** / Expression: "x"
+
+* Erfassen der Quelle der Lizenz:
+
+**license source** -> Facet -> Text facet
+
+**notes** -> Text filter -> "DOAJ"
+
+für Facette **license source** Eintrag "x" ersetzen mit "DOAJ"
+
+**notes** -> Text filter -> "Unpaywall"
+
+für Facette **license source** Eintrag "x" ersetzen mit "Unpaywall"
+
+* In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC - in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
+
+### Crossref-Feld 'license'
+
+* Crossref-Daten auslesen für Feld 'license': Hilfsspalte angelegen; *alle* vorhandenen Werte von Crossref übernehmen und ergänzen um Angabe, auf welche Art von Inhalt ([vgl. Vokabular in Crossref-Doku](https://github.com/CrossRef/rest-api-doc/blob/master/api_format.md#license)) sich die Lizenzangabe bezieht (mehrere Einträge durch `||` getrennt)
+
+**CR** -> Edit column -> Add column based on this column -> **CR-lic**
+
+```
+forEach(value.parseJson().message.license,v,
+'content-version: ' + v['content-version'] + ' -- ' + v.URL
+).join(' || ')
+```
+
+* Beispiel 1 für Ausgabe: `content-version: vor -- http://pubs.acs.org/page/policy/authorchoice_termsofuse.html`
+* Beispiel 2 für Ausgabe: `content-version: tdm -- https://www.elsevier.com/tdm/userlicense/1.0/ || content-version: vor -- http://creativecommons.org/licenses/by-nc-nd/4.0/`
+
+* es kann nun jede Menge Noise geben -- wir interessieren uns nur für CC-Lizenzen für die Verlagsversion (`content-version: vor`)
+* also erst neue leere Spalte 'Crossref license' anlegen
+* dann **CR-lic** filtern nach CC-Lizenzen -> check, dass Lizenz für Verlagsversion gilt -> Lizenz-URL in Spalte 'Crossref license' übernehmen + überflüssige Angaben bereinigen (final sollte hier nur z.B. "http://creativecommons.org/licenses/by/4.0/" stehen, um gute Auswertung zu ermöglichen
+* Quelle Lizenz erfassen:
+
+**Crossref license** -> Facet -> Customized facet -> Facet by null => `false`
+
+**license source** Eintrag "x" ersetzen mit "Crossref"
+
+### Crossref-Feld 'assertion'
+
+* Crossref-Daten auslesen für Feld 'assertion'
+
+**CR** -> Edit column -> Add column based on this column -> **CR-ass**
+
+`forEach(value.parseJson().message.assertion,v,v.URL).join('||')`
+
+* womöglich gibt es keine Fälle mehr, in denen Verlage Lizenzangabe in falsches Feld packen? Dann kann die Spalte 'CR-ass' auch wieder gelöscht werden. Falls es hier doch noch Lizenzangaben gibt: Wert übernehmen in Spalte 'Crossref license' und Lizenzquelle in 'license source' eintragen (s.o.)
+
+## Normalisierung
+
+publisher (normalize, check for null) + publisher group 
+
+? journal
+
+OA status
+
+## Institution corresponding author
+
+# Nacharbeiten
+
+Anonymisierung
