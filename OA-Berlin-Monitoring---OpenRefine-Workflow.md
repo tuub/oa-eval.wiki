@@ -99,7 +99,20 @@ if ra:
 
 * Für positive Fälle im Anschluss bibliografische Angaben prüfen, doppelte Einträge mit den unvollständigeren Angaben markieren ("star" oder "flag") + in 'edit' Notiz anlegen 'delete (duplicate)'
 
-## Unpaywall abfragen + auslesen
+## Unpaywall abfragen
+
+**DOI** -> Edit column -> Add column by fetching URLs... -> **Unpaywall**
+
+* **Wichtig**: `On Error: store error`
+* **Wichtig**: Throttle delay 10 ms
+* **Wichtig**: E-Mail-Adresse anpassen
+
+```
+if(isNotNull(value),
+  'https://api.unpaywall.org/v2/' + value + '?email=INSERT@YOUR.EMAIL',
+  null
+)
+```
 
 ## Crossref abfragen
 
@@ -111,9 +124,10 @@ if ra:
 
 * **Wichtig**: `On Error: store error`
 * **Wichtig**: Throttle delay 10 ms
+* **Wichtig**: E-Mail-Adresse anpassen
 
 ```
-'https://api.crossref.org/works/' + value + '?mailto=openaccess@ub.tu-berlin.de'
+'https://api.crossref.org/works/' + value + '?mailto=INSERT@YOUR.EMAIL'
 ```
 
 ## APC: exchange rate
@@ -123,7 +137,7 @@ xe.com
 
 ## Lizenzangaben
 
-### Hilfsspalten + Konsolidieren
+### a) Hilfsspalten, konsolidieren
 
 * Spalte 'license' enthält nach Python-Skript vorerst Lizenzangaben aus DOAJ und erster Unpaywall-Abfrage (via Skript). Quelle konnte man bisher gut unterscheiden: in DOAJ Kurzform in Großbuchstaben (z.B. "CC BY"), in Unpaywall Kurzform in Kleinbuchstaben (z.B. "cc-by"); zudem gibt es in Spalte 'notes' Hinweise (etwa "Identified via DOAJ"). Später ist es hilfreich, die Quelle für Lizenz separat sehen zu können -> neue (leere) Spalte anlegen:
 
@@ -143,7 +157,7 @@ für Facette **license source** Eintrag "x" ersetzen mit "Unpaywall"
 
 * In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC - in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
 
-### Crossref-Feld 'license'
+### b) Crossref-Feld 'license'
 
 * Crossref-Daten auslesen für Feld 'license': Hilfsspalte angelegen; *alle* vorhandenen Werte von Crossref übernehmen und ergänzen um Angabe, auf welche Art von Inhalt ([vgl. Vokabular in Crossref-Doku](https://github.com/CrossRef/rest-api-doc/blob/master/api_format.md#license)) sich die Lizenzangabe bezieht (mehrere Einträge durch `||` getrennt)
 
@@ -167,7 +181,7 @@ forEach(value.parseJson().message.license,v,
 
 **license source** Eintrag "x" ersetzen mit "Crossref"
 
-### Crossref-Feld 'assertion'
+### c) Crossref-Feld 'assertion'
 
 * Crossref-Daten auslesen für Feld 'assertion'
 
@@ -176,6 +190,14 @@ forEach(value.parseJson().message.license,v,
 `forEach(value.parseJson().message.assertion,v,v.URL).join('||')`
 
 * womöglich gibt es keine Fälle mehr, in denen Verlage Lizenzangabe in falsches Feld packen? Dann kann die Spalte 'CR-ass' auch wieder gelöscht werden. Falls es hier doch noch Lizenzangaben gibt: Wert übernehmen in Spalte 'Crossref license' und Lizenzquelle in 'license source' eintragen (s.o.)
+
+### d) Unpaywall-Daten auslesen
+
+**Unpaywall** -> Edit column -> Add column based on this column -> **Unpaywall[bestOA.license]**
+
+`value.parseJson().best_oa_location.license`
+
+t.b.c.
 
 ## Normalisierung
 
