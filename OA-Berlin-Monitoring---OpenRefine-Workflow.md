@@ -1,7 +1,7 @@
 Vorgehen Berliner Open-Access-Monitoring:
 
 * Abfrage + Export externe Datenbanken
-* Zusammenführung der Daten + API-Abfragen mit Python-Skript (RIS-Dateien vorab prüfen + ggf. RIS-Konfig. anpassen) -> ausführliche Anleitung s. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf) => Skript gibt .txt aus (tab-separiert)
+* Zusammenführung der Daten + API-Abfragen mit Python-Skript (RIS-Dateien vorab prüfen + ggf. RIS-Konfig. anpassen) -> ausführliche Anleitung s. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf) => Skript gibt .txt aus (tab-separiert) **Empfehlung: Unpaywall-Abfrage nicht über das Skript** ([s. Erläuterung](#unpaywall-abfragen))
 * **weitere Datenaggregation und -bereinigung überwiegend mit [OpenRefine](http://openrefine.org) -> ausführliche Beschreibung auf dieser Seite** (s. auch [Überblick Datenbereinigung](https://github.com/tuub/oa-eval/wiki/Data-cleaning))
 
 **Hinweise allgemein**
@@ -100,6 +100,9 @@ if ra:
 * Für positive Fälle im Anschluss bibliografische Angaben prüfen, doppelte Einträge mit den unvollständigeren Angaben markieren ("star" oder "flag") + in 'edit' Notiz anlegen 'delete (duplicate)'
 
 ## Unpaywall abfragen
+
+* Das Python-Skript extrahiert nur Teile der Daten aus Unpaywall; für vollständige Analyse (Hybrid + Grün OA) brauchen wir alle Angaben. Prinzipiell denkbar, Unpaywall doppelt abzufragen, aber unnötiger Aufwand bei Datenkonsolidierung.
+* Zunächst nur Daten holen, auslesen folgt... 
 
 **DOI** -> Edit column -> Add column by fetching URLs... -> **Unpaywall**
 
