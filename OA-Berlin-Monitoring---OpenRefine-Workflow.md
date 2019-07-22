@@ -1,14 +1,15 @@
-Vorgehen Berliner Open-Access-Monitoring:
+Vorgehen Berliner Open-Access-Monitoring allgemein:
 
 * Abfrage + Export externe Datenbanken
-* Zusammenführung der Daten + API-Abfragen mit Python-Skript (RIS-Dateien vorab prüfen + ggf. RIS-Konfig. anpassen) -> ausführliche Anleitung s. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf) => Skript gibt .txt aus (tab-separiert) **Empfehlung: Unpaywall-Abfrage nicht über das Skript** ([s. Erläuterung](#unpaywall-abfragen))
+* Zusammenführung der Daten + API-Abfragen mit Python-Skript (RIS-Dateien vorab prüfen + ggf. RIS-Konfig. anpassen) -> ausführliche Anleitung s. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf) => Skript gibt .txt aus (tab-separiert) 
+  - **Empfehlung: Unpaywall-Abfrage nicht über das Skript** ([s. Erläuterung](#unpaywall-abfragen))
 * **weitere Datenaggregation und -bereinigung überwiegend mit [OpenRefine](http://openrefine.org) -> ausführliche Beschreibung auf dieser Seite** (s. auch [Überblick Datenbereinigung](https://github.com/tuub/oa-eval/wiki/Data-cleaning))
 
 **Hinweise allgemein**
 
 * siehe auch [Datendokumentation von 2017](http://dx.doi.org/10.14279/depositonce-7867): Datei "OABerlin_2017_data-description.pdf"
-* Hilfsspalten definieren für Bearbeitungsnotizen (diese z.T. später in Ausgabe in Spalte 'notes')
-* Titel, die bei späterer Auswertung nicht berücksichtigt werden sollen, nicht sofort löschen - sondern markieren ("star" oder "flag") - später kann danach gefiltert werden, um etwa nur nicht-markierte Einträge zu exportieren oder markierte Einträge en bloc zu löschen
+* Hilfsspalten definieren für Bearbeitungsnotizen (diese z.T. später in Ausgabe in Spalte 'notes' überführen)
+* Titel, die bei späterer Auswertung nicht berücksichtigt werden sollen, nicht sofort löschen -- sondern markieren ("star" oder "flag"). Später kann danach gefiltert werden, um etwa nur nicht-markierte Einträge zu exportieren oder markierte Einträge en bloc zu löschen
 * bestimmte Schritte kann man sicher cleverer lösen, hier nur Beschreibung zum bisherigen Vorgehen
 * Wie ist vorliegende Dokumentation zu lesen? Allgemeines in Listenform; Anweisungen zur Ausführung einzelner Schritte in OR GUI nach Muster:
 
@@ -25,8 +26,8 @@ CODE xyz
 
 # Vorarbeiten Excel
 
-* Daten können theoretisch direkt in OR importiert werden - ABER: 1. Laden TXT dauert sehr lang, mitunter werden Felder nicht korrekt geparsed; 2. mitunter fehlen Angaben zu author (1. Spalte), Zeilen dann wegen row/record modus in OR nicht o.W. sicht/bearbeitbar
-* Empfehlung: Vorarbeiten Excel 2016 (z.T. mit PowerQuery) gut lösbar
+* Daten können theoretisch direkt in OR importiert werden - ABER: 1. Laden TXT dauert sehr lang (z.T. time-out), mitunter werden Felder nicht korrekt geparsed; 2. mitunter fehlen Angaben zu author (1. Spalte), Zeilen dann wegen row/record modus in OR nicht o.W. sicht/bearbeitbar
+* Empfehlung: Vorarbeiten Excel 2016 (z.T. mit PowerQuery) gut lösbar - Einlesen von XLSX in OR weniger problemanfällig
 * Abfrage mit PowerQuery für "allPubs.txt"
   -  Excel öffnen -> Reiter 'Daten' -> 'Neue Abfrage': aus Datei... -> Abfrage bearbeiten: alle Spalten als Typ 'Text', 1. Zeile als Spaltennamen
   - 'index' als 1. Spalte neu anlegen + Index pro Zeile setzen
@@ -42,13 +43,15 @@ CODE xyz
 
 ## DOIs prüfen
 
-* Whitespace von DOIs entfernen
+* Whitespace von DOIs entfernen:
 
 **DOI** -> Edit cells -> Common transforms -> Trim leading and trailing whitespace
 
-* DOI-Registry: Über `https://doi.org/doiRA/{DOI}` lässt sich prüfen, ob eine DOI und wenn ja von welcher DOI-Registry-Agency sie registriert wurde. (Abfrage kann bei ca. 10.000 DOIs eine Weile dauern :coffee: ; vgl. [Dokumentation zentraler DOI-Resolver](https://www.doi.org/doi_handbook/5_Applications.html#5.2))
+* DOI-Registry: Über Abfrage von `https://doi.org/doiRA/{DOI}` lässt sich prüfen, ob eine DOI und wenn ja von welcher DOI-Registry-Agency sie registriert wurde. (Abfrage kann bei ca. 10.000 DOIs eine Weile dauern :coffee: ; s. auch [Dokumentation zentraler DOI-Resolver](https://www.doi.org/doi_handbook/5_Applications.html#5.2))
 
 **DOI** -> Edit column -> Add column based on this column -> **doiRA**
+
+* **Wichtig**: `Language: Python / Jython`
 
 ```python
 import urllib2
@@ -78,6 +81,7 @@ if ra:
   - entweder direkt ('edit cell') + in 'edit' Notiz 'DOI added manually' bzw. 'DOI corrected manually'
   - oder: diese Fälle exportieren (xlsx) und ggf. Unterstützung suchen (in "edit" Bearbeitungsnotizen erfassen, s.o.); danach Ergebnis als separates OR-Projekt anlegen + über [GREL Funktion cell.cross](https://github.com/OpenRefine/OpenRefine/wiki/GREL-Other-Functions) Daten in Spalten DOI/edit einlesen
 
+
 ## Dubletten
 
 * Hintergrund: Check in Pyhton-Skript beruht auf einfachem Zeichenabgleich für 1) DOIs, 2) Author/Title (vgl. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf)). Einige Datenbanken geben DOI nicht an, obwohl es sie gibt - Abgleich Autor/Titel ist fehleranfällig.
@@ -99,6 +103,7 @@ if ra:
 
 * Für positive Fälle im Anschluss bibliografische Angaben prüfen, doppelte Einträge mit den unvollständigeren Angaben markieren ("star" oder "flag") + in 'edit' Notiz anlegen 'delete (duplicate)'
 
+
 ## Unpaywall abfragen
 
 * Das Python-Skript extrahiert nur Teile der Daten aus Unpaywall; für vollständige Analyse (Hybrid + Grün OA) brauchen wir alle Angaben. Prinzipiell denkbar, Unpaywall doppelt abzufragen, aber unnötiger Aufwand bei Datenkonsolidierung.
@@ -117,6 +122,7 @@ if(isNotNull(value),
 )
 ```
 
+
 ## Crossref abfragen
 
 * Wurde in vergangenen Jahren abgefragt, um Angaben zu freier Lizenz zu bekommen (wichtig für OA-Status) bzw. fehlende Einträge zu Verlag/Journal zu ergänzen.
@@ -133,6 +139,7 @@ if(isNotNull(value),
 'https://api.crossref.org/works/' + value + '?mailto=INSERT@YOUR.EMAIL'
 ```
 
+
 ## APC: exchange rate
 
 xe.com
@@ -140,25 +147,21 @@ xe.com
 
 ## Lizenzangaben
 
+* Ziel ist standardisierter Eintrag in Spalte 'licence' (Kurzform, etwa "CC BY"), auf deren Basis später ausgewertet werden kann!
+
 ### a) Hilfsspalten, konsolidieren
 
-* Spalte 'license' enthält nach Python-Skript vorerst Lizenzangaben aus DOAJ und erster Unpaywall-Abfrage (via Skript). Quelle konnte man bisher gut unterscheiden: in DOAJ Kurzform in Großbuchstaben (z.B. "CC BY"), in Unpaywall Kurzform in Kleinbuchstaben (z.B. "cc-by"); zudem gibt es in Spalte 'notes' Hinweise (etwa "Identified via DOAJ"). Später ist es hilfreich, die Quelle für Lizenz separat sehen zu können -> neue (leere) Spalte anlegen:
+* Spalte 'licence' enthält nach Python-Skript vorerst Lizenzangaben aus DOAJ und (sofern erfolgt) erster Unpaywall-Abfrage (via Skript). Quelle konnte man bisher gut unterscheiden: in DOAJ Kurzform in Großbuchstaben (z.B. "CC BY"), in Unpaywall Kurzform in Kleinbuchstaben (z.B. "cc-by"); zudem gibt es in Spalte 'notes' Hinweise (etwa "Identified via DOAJ"). Später ist es hilfreich, die Quelle für Lizenz separat sehen zu können -> neue (leere) Spalte anlegen:
 
 **Index** -> Edit column -> Add column based on this column -> Spaltenname: **license source** / Expression: "x"
 
-* Erfassen der Quelle der Lizenz:
+* Erfassen DOAJ als Quelle der Lizenz:
 
 **license source** -> Facet -> Text facet
 
 **notes** -> Text filter -> "DOAJ"
 
 für Facette **license source** Eintrag "x" ersetzen mit "DOAJ"
-
-**notes** -> Text filter -> "Unpaywall"
-
-für Facette **license source** Eintrag "x" ersetzen mit "Unpaywall"
-
-* In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC - in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
 
 ### b) Crossref-Feld 'license'
 
@@ -177,12 +180,22 @@ forEach(value.parseJson().message.license,v,
 
 * es kann nun jede Menge Noise geben -- wir interessieren uns nur für CC-Lizenzen für die Verlagsversion (`content-version: vor`)
 * also erst neue leere Spalte 'Crossref license' anlegen
-* dann **CR-lic** filtern nach CC-Lizenzen -> check, dass Lizenz für Verlagsversion gilt -> Lizenz-URL in Spalte 'Crossref license' übernehmen + überflüssige Angaben bereinigen (final sollte hier nur z.B. "http://creativecommons.org/licenses/by/4.0/" stehen, um gute Auswertung zu ermöglichen
-* Quelle Lizenz erfassen:
+* dann **CR-lic** filtern nach CC-Lizenzen -> check, dass Lizenz für Verlagsversion gilt -> Lizenz-URL in Spalte 'Crossref license' übernehmen + überflüssige Angaben bereinigen (final sollte hier nur z.B. "http://creativecommons.org/licenses/by/4.0/" stehen
+
+* Crossref als Quelle der Lizenz erfassen:
 
 **Crossref license** -> Facet -> Customized facet -> Facet by null => `false`
 
+**license source** -> Text facet
+
 **license source** Eintrag "x" ersetzen mit "Crossref"
+
+* Eintrag in Spalte 'licence' übertragen:
+
+**licence** -> Text facet
+
+Einträge in 'Crossref license' nach und nach in Facette auswählen -> für Facette **licence** Eintrag anpassen (Kurzform! also z.B. "CC BY")
+
 
 ### c) Crossref-Feld 'assertion'
 
@@ -192,15 +205,27 @@ forEach(value.parseJson().message.license,v,
 
 `forEach(value.parseJson().message.assertion,v,v.URL).join('||')`
 
-* womöglich gibt es keine Fälle mehr, in denen Verlage Lizenzangabe in falsches Feld packen? Dann kann die Spalte 'CR-ass' auch wieder gelöscht werden. Falls es hier doch noch Lizenzangaben gibt: Wert übernehmen in Spalte 'Crossref license' und Lizenzquelle in 'license source' eintragen (s.o.)
+* womöglich gibt es keine Fälle mehr, in denen Verlage Lizenzangabe in falsches Feld packen? Dann kann die Spalte 'CR-ass' auch wieder gelöscht werden. Falls es hier doch noch Lizenzangaben gibt: Wert übernehmen in Spalte 'Crossref license', Kurzform in 'licence' und Lizenzquelle in 'license source' eintragen (s.o.)
 
 ### d) Unpaywall-Daten auslesen
+
+* In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC - in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
+* Daten auslesen:
 
 **Unpaywall** -> Edit column -> Add column based on this column -> **Unpaywall[bestOA.license]**
 
 `value.parseJson().best_oa_location.license`
 
-t.b.c.
+* Konsolidieren Lizenzinfo + erfassen Unpaywall als Quelle der Lizenz:
+
+**licence** -> Text facet
+
+**license source** -> Text facet
+
+**Unpaywall[bestOA.license]** -> Text facet
+
+Einträge in 'Unpaywall[bestOA.license]' nach und nach in Facette auswählen -> für Facette **licence** ggf. Eintrag anpassen + für Facette **license source** Eintrag "x" ersetzen mit "Unpaywall"
+
 
 ## Normalisierung
 
@@ -209,6 +234,7 @@ publisher (normalize, check for null) + publisher group
 ? journal
 
 OA status
+
 
 ## Institution corresponding author
 
