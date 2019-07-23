@@ -3,7 +3,7 @@ Vorgehen Berliner Open-Access-Monitoring allgemein:
 * Abfrage + Export externe Datenbanken
 * Zusammenführung der Daten + API-Abfragen mit Python-Skript (RIS-Dateien vorab prüfen + ggf. RIS-Konfig. anpassen) -> ausführliche Anleitung s. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf) => Skript gibt .txt aus (tab-separiert) 
   - **Empfehlung: Unpaywall-Abfrage nicht über das Skript** ([s. Erläuterung](#unpaywall-abfragen))
-* **weitere Datenaggregation und -bereinigung überwiegend mit [OpenRefine](http://openrefine.org) -> ausführliche Beschreibung auf dieser Seite** (s. auch [Überblick Datenbereinigung](https://github.com/tuub/oa-eval/wiki/Data-cleaning))
+* weitere Datenaggregation und -bereinigung überwiegend mit [OpenRefine](http://openrefine.org) -> ausführliche Beschreibung auf dieser Seite (s. auch [Überblick Datenbereinigung](https://github.com/tuub/oa-eval/wiki/Data-cleaning))
 
 **Hinweise allgemein**
 
@@ -11,8 +11,8 @@ Vorgehen Berliner Open-Access-Monitoring allgemein:
 * Hilfsspalten definieren für Bearbeitungsnotizen (diese z.T. später in Ausgabe in Spalte 'notes' überführen)
 * Titel, die bei späterer Auswertung nicht berücksichtigt werden sollen, nicht sofort löschen -- sondern markieren ("star" oder "flag"). Später kann danach gefiltert werden, um etwa nur nicht-markierte Einträge zu exportieren oder markierte Einträge en bloc zu löschen
 * bestimmte Schritte kann man sicher cleverer lösen, hier nur Beschreibung zum bisherigen Vorgehen
-* Achtung: in OR 3.1 gibt es eine Hürde, um Facette für Boolesche Werte anzulegen [vgl](https://github.com/OpenRefine/OpenRefine/issues/1662) -- ggf. Datentyp transformieren in String, damit gefiltert werden kann
-* Wie ist vorliegende Dokumentation zu lesen? Allgemeines in Listenform; Anweisungen zur Ausführung einzelner Schritte in OR GUI nach Muster:
+* Achtung: in OR 3.1 gibt es ein "Problem" bei der Facettierung von Booleschen Werten ([vgl.](https://github.com/OpenRefine/OpenRefine/issues/1662)) -- ggf. Datentyp transformieren in String, damit Werte in Facette gefiltern werden können
+* Wie ist vorliegende Dokumentation zu lesen? Allgemeines in Listenform; Anweisungen zur Ausführung einzelner Schritte in GUI von nach Muster:
 
 **DOI** -> Add column by fetching URLs -> **UPW**
 
@@ -23,12 +23,12 @@ Vorgehen Berliner Open-Access-Monitoring allgemein:
 CODE xyz
 ```
 
-= am Anfang (fett markiert) die jeweilige Spalte, für die eine Aktion ausgeführt werden soll; es folgen Einzelschritte, die über die GUIe auszuführen sind (mit Pfeil markiert). Ist eine neue Spalte anzulegen: neuer Spaltenname (fett markiert). Sind für Ausführung weitere Infos relevant: ebenfalls in Listenform. Darunter folgt Code-Block, der auszuführen ist. In einigen Fälle darunter Beispiele für die zu erwartete Ausgabe in Listenform. (siehe auch [Intro OpenRefine, GREL, Jython](https://github.com/tuub/oagreenservice/blob/master/intro-OR-GREL-jython.md))
+= am Anfang (fett markiert) die jeweilige Spalte, für die eine Aktion ausgeführt werden soll; es folgen Einzelschritte, die über die GUI auszuführen sind (mit Pfeil markiert). wenn neue Spalte anzulegen ist, wird neuer Spaltenname (fett markiert) angegeben. Sind für Ausführung weitere Infos relevant: ebenfalls in Listenform darunter. Darunter folgt Code-Block, der auszuführen ist. In einigen Fälle darunter Beispiele für die zu erwartete Ausgabe (Listenform). (siehe auch [Intro OpenRefine, GREL, Jython](https://github.com/tuub/oagreenservice/blob/master/intro-OR-GREL-jython.md))
 
 # Vorarbeiten Excel
 
-* Daten können theoretisch direkt in OR importiert werden - ABER: 1. Laden TXT dauert sehr lang (z.T. time-out), mitunter werden Felder nicht korrekt geparsed; 2. mitunter fehlen Angaben zu author (1. Spalte), Zeilen dann wegen row/record modus in OR nicht o.W. sicht/bearbeitbar
-* Empfehlung: Vorarbeiten Excel 2016 (z.T. mit PowerQuery) gut lösbar - Einlesen von XLSX in OR weniger problemanfällig
+* Daten können theoretisch direkt in OR importiert werden -- ABER: 1. Laden TXT dauert sehr lang (z.T. time-out), mitunter werden Felder nicht korrekt geparsed; 2. mitunter fehlen Angaben zu author (1. Spalte), Zeilen dann wegen row/record modus in OR nicht o.W. sicht/bearbeitbar
+* Empfehlung: Vorarbeiten Excel 2016 (z.T. mit PowerQuery) gut lösbar -- Einlesen von XLSX in OR weniger problemanfällig
 * Abfrage mit PowerQuery für "allPubs.txt"
   -  Excel öffnen -> Reiter 'Daten' -> 'Neue Abfrage': aus Datei... -> Abfrage bearbeiten: alle Spalten als Typ 'Text', 1. Zeile als Spaltennamen
   - 'index' als 1. Spalte neu anlegen + Index pro Zeile setzen
@@ -109,8 +109,9 @@ if ra:
 
 ### Unpaywall: API abfragen
 
-* Das Python-Skript extrahiert nur Teile der Daten aus Unpaywall; für vollständige Analyse (Hybrid + Grün OA) brauchen wir alle Angaben. Prinzipiell denkbar, Unpaywall doppelt abzufragen, aber unnötiger Aufwand bei Datenkonsolidierung.
-* Zunächst nur Daten holen, auslesen folgt... 
+* [vgl. API-Doku](https://unpaywall.org/products/api)
+* Das Python-Skript extrahiert nur Teile der Daten aus Unpaywall; für vollständige Analyse (Hybrid + Grün OA) brauchen wir alle Angaben. Prinzipiell denkbar, Unpaywall doppelt abzufragen, aber unnötiger Aufwand bei Abfrage + Datenkonsolidierung.
+* Abfrage kann bei ca. 10.000 DOIs mehrere Stunden dauern :coffee: -> Empfehlung: erst für kleine Menge testen (in OR 3.0 gab es Probleme mit HTTPS -- dann besser http:// in base URL angeben) und wenn Test erfolgreich Abfrage über Nacht laufen lassen
 
 **DOI** -> Edit column -> Add column by fetching URLs... -> **Unpaywall**
 
@@ -183,15 +184,28 @@ forEach(value.parseJson()['oa_locations'], v,
 
 * Nacharbeit manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green"
 
-* Hilfsspalte für Berliner Repos anlegen:
-Berlin Inst. Repositories: repository URL if Unpaywall detected OA copy -> in field Unpaywall[OA Repos] search for repository URL as listed at http://www.open-access-berlin.de/ressourcen
+* jetzt wollen wir die Fälle identifizieren, für die OA-Version über ein Berliner Repo verfügbar sind
+* Dafür zunächst (leere) Hilfsspalte für Berliner Repos anlegen:
+
+**Index** -> Edit column -> Add column based on this column -> Spaltenname: **Berlin Inst. Repositories** / Expression: "x"
+
+**Berlin Inst. Repositories** -> Facet -> Text facet
+
+**Unpaywall[OA Repos]** -> Text filter
+
+Filtern nach "depositonce.tu-berlin.de"
+
+in Facette für **Berlin Inst. Repositories** "x" ersetzen mit Filterausdruck
+
+usw. für alle Repo-URLs, die unter [http://www.open-access-berlin.de/ressourcen/] gelistet sind...
+falls ein Artikel über mehrere Berliner Repos verfügbar: Domains mit Trennzeichen " ; " erfassen
 
 
 
 ## Crossref abfragen
 
 * Wurde in vergangenen Jahren abgefragt, um Angaben zu freier Lizenz zu bekommen (wichtig für OA-Status) bzw. fehlende Einträge zu Verlag/Journal zu ergänzen.
-* Zunächst nur Daten holen, auslesen folgt... 
+* Abfrage kann bei ca. 10.000 DOIs mehrere Stunden dauern :coffee: -> Empfehlung: erst für kleine Menge testen (in OR 3.0 gab es Probleme mit HTTPS -- dann besser http:// in base URL angeben) und wenn Test erfolgreich Abfrage über Nacht laufen lassen
 * für API-Aufruf Mailadresse ergänzen! (dann geht Abfrage schneller, vgl.  [Doku](https://github.com/CrossRef/rest-api-doc#good-manners--more-reliable-service)
 
 **DOI** -> Edit column -> Add column by fetching URLs... -> **CR**
