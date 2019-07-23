@@ -11,6 +11,7 @@ Vorgehen Berliner Open-Access-Monitoring allgemein:
 * Hilfsspalten definieren für Bearbeitungsnotizen (diese z.T. später in Ausgabe in Spalte 'notes' überführen)
 * Titel, die bei späterer Auswertung nicht berücksichtigt werden sollen, nicht sofort löschen -- sondern markieren ("star" oder "flag"). Später kann danach gefiltert werden, um etwa nur nicht-markierte Einträge zu exportieren oder markierte Einträge en bloc zu löschen
 * bestimmte Schritte kann man sicher cleverer lösen, hier nur Beschreibung zum bisherigen Vorgehen
+* Achtung: in OR 3.1 gibt es eine Hürde, um Facette für Boolesche Werte anzulegen [vgl](https://github.com/OpenRefine/OpenRefine/issues/1662) -- ggf. Datentyp transformieren in String, damit gefiltert werden kann
 * Wie ist vorliegende Dokumentation zu lesen? Allgemeines in Listenform; Anweisungen zur Ausführung einzelner Schritte in OR GUI nach Muster:
 
 **DOI** -> Add column by fetching URLs -> **UPW**
@@ -125,7 +126,7 @@ if(isNotNull(value),
 ```
 ### Unpaywall: Daten auslesen
 
-* vgl. [Unpaywall Data Format](https://unpaywall.org/data-format) (Stand Juli 2019: diese Doku nicht ganz auf neuestem Stand, in REST-API gibt es noch weitere Felder, u.a. '')
+* vgl. [Unpaywall Data Format](https://unpaywall.org/data-format) (Stand Juli 2019: diese Doku nicht ganz auf neuestem Stand, in REST-API gibt es noch weitere Felder, u.a. neues Feld "repository_institution")
 
 **DOI** -> Add column based on this column -> **Unpaywall[is_oa]**
 
@@ -133,20 +134,56 @@ if(isNotNull(value),
 
 **DOI** -> Add column based on this column -> **Unpaywall[journal_is_oa]**
 
-**DOI** -> Add column based on this column -> **Unpaywall[journal_is_in_doaj]**
-
-value.parseJson().journal_is_in_doaj
+`value.parseJson().journal_is_oa`
 
 **DOI** -> Add column based on this column -> **Unpaywall[bestOA.evidence]**
+
+`value.parseJson().best_oa_location.evidence`
+
 **DOI** -> Add column based on this column -> **Unpaywall[bestOA.host_type]**
+
+`value.parseJson().best_oa_location.host_type`
+
 **DOI** -> Add column based on this column -> **Unpaywall[bestOA.license]**
+
+`value.parseJson().best_oa_location.license`
+
 **DOI** -> Add column based on this column -> **Unpaywall[bestOA]**
- -> Evidence, Host-type, License, URL, Version
+
+```
+'Evidence: ' + value.parseJson()['best_oa_location'].evidence
++ ' -- Host Type: ' + value.parseJson()['best_oa_location']['host_type']
++ ' -- License: ' + value.parseJson()['best_oa_location']['license']
++ ' -- URL: ' + value.parseJson()['best_oa_location'].url
++ ' -- Version: ' + value.parseJson()['best_oa_location']['version']`
+```
+* mit dieser Transformation werden verschiedene Felder für die sog. beste OA-Version zusammengefasst
+* Bsp. für Output: `Evidence: open (via page says license) -- Host Type: publisher -- License: cc-by -- URL: https://aip.scitation.org/doi/pdf/10.1063/1.5004147 -- Version: publishedVersion`
 
 **DOI** -> Add column based on this column -> **Unpaywall[OARepos]** 
--> any oa_locations with ’host_type’ = ’repository’ (Unpaywall sub-fields: Evidence, Host-type, Landing page, PDF-Link, License, version) searched manually for ’.com’: if Unpaywall incorrectly assigned the ’host_type’ =
-’repository’, the respective entry was corrected (changed to OA status = closed)
 
+```
+forEach(value.parseJson()['oa_locations'], v,
+  if(v['host_type'] == 'repository',
+    'Evidence: ' + v['evidence']
+    + ' -- Host-type: ' + v['host_type']
+    + ' -- Landing page: ' + v['url_for_landing_page']
+    + ' -- PDF-Link: ' + v['url_for_pdf']
+    + ' -- License: ' + v['license']
+    + ' -- Version: ' + v['version']
+    + ' -- Repository: ' + v['repository_institution'],
+    
+    null
+    )
+).uniques().join(' || ')
+```
+
+* Mit dieser Transformation werden verschiedene Felder zu Repository-Versionen zusammengefasst; Einträge für mehrere Repos durch `||` getrennt. Für Auswertung werden Einträge für mehrere Repositorien später separat aufbereitet (nicht in OR).
+* Bsp. für Output: `Evidence: oa repository (via OAI-PMH doi match) -- Host-type: repository -- Landing page: http://depositonce.tu-berlin.de/handle/11303/6153.2 -- PDF-Link: https://depositonce.tu-berlin.de//bitstream/11303/6153.2/17/Documentation.pdf -- License: cc-by-nc-sa -- Version: submittedVersion -- Repository: Technische Universität Berlin - Deposit Once`
+
+* Nacharbeit manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green"
+
+* Hilfsspalte für Berliner Repos anlegen:
 Berlin Inst. Repositories: repository URL if Unpaywall detected OA copy -> in field Unpaywall[OA Repos] search for repository URL as listed at http://www.open-access-berlin.de/ressourcen
 
 
