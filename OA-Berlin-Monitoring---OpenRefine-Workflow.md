@@ -104,7 +104,9 @@ if ra:
 * Für positive Fälle im Anschluss bibliografische Angaben prüfen, doppelte Einträge mit den unvollständigeren Angaben markieren ("star" oder "flag") + in 'edit' Notiz anlegen 'delete (duplicate)'
 
 
-## Unpaywall abfragen
+## Unpaywall 
+
+### Unpaywall: API abfragen
 
 * Das Python-Skript extrahiert nur Teile der Daten aus Unpaywall; für vollständige Analyse (Hybrid + Grün OA) brauchen wir alle Angaben. Prinzipiell denkbar, Unpaywall doppelt abzufragen, aber unnötiger Aufwand bei Datenkonsolidierung.
 * Zunächst nur Daten holen, auslesen folgt... 
@@ -121,6 +123,32 @@ if(isNotNull(value),
   null
 )
 ```
+### Unpaywall: Daten auslesen
+
+* vgl. [Unpaywall Data Format](https://unpaywall.org/data-format) (Stand Juli 2019: diese Doku nicht ganz auf neuestem Stand, in REST-API gibt es noch weitere Felder, u.a. '')
+
+**DOI** -> Add column based on this column -> **Unpaywall[is_oa]**
+
+`value.parseJson().is_oa`
+
+**DOI** -> Add column based on this column -> **Unpaywall[journal_is_oa]**
+
+**DOI** -> Add column based on this column -> **Unpaywall[journal_is_in_doaj]**
+
+value.parseJson().journal_is_in_doaj
+
+**DOI** -> Add column based on this column -> **Unpaywall[bestOA.evidence]**
+**DOI** -> Add column based on this column -> **Unpaywall[bestOA.host_type]**
+**DOI** -> Add column based on this column -> **Unpaywall[bestOA.license]**
+**DOI** -> Add column based on this column -> **Unpaywall[bestOA]**
+ -> Evidence, Host-type, License, URL, Version
+
+**DOI** -> Add column based on this column -> **Unpaywall[OARepos]** 
+-> any oa_locations with ’host_type’ = ’repository’ (Unpaywall sub-fields: Evidence, Host-type, Landing page, PDF-Link, License, version) searched manually for ’.com’: if Unpaywall incorrectly assigned the ’host_type’ =
+’repository’, the respective entry was corrected (changed to OA status = closed)
+
+Berlin Inst. Repositories: repository URL if Unpaywall detected OA copy -> in field Unpaywall[OA Repos] search for repository URL as listed at http://www.open-access-berlin.de/ressourcen
+
 
 
 ## Crossref abfragen
@@ -142,7 +170,10 @@ if(isNotNull(value),
 
 ## APC: exchange rate
 
-xe.com
+xe.com (2017-01-01) - xe.com exchange rate xe.com as of 01.01.2017
+xe.com (2018-09-22) - xe.com exchange rate xe.com as of 22.09.2018
+APC in EUR (2017-01-01) - DOAJ, xe.com APC amount according to DOAJ as of 01.01.2017 (VAT not included)
+APC in EUR (2018-09-22) - DOAJ, xe.com APC amount according to DOAJ as of 22.09.2018 (VAT not included)
 
 
 ## Lizenzangaben
