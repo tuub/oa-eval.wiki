@@ -34,7 +34,7 @@ CODE xyz
   - 'index' als 1. Spalte neu anlegen + Index pro Zeile setzen
   - 'edit' als 2. Spalte neu anlegen (zunächst leer)
   - Ergebnis laden, dann weiter ohne Power Query
-* Datenbanken SciFinder, InSpec indexieren auch arXiv-Preprints - reine Preprints jedoch nicht Teil der Untersuchung => rausfiltern: Spalte 'journal' filtern nach "arXiv" + in 'edit' Notiz ergänzen 'delete (arXiv)'
+* Datenbanken SciFinder, InSpec indexieren auch arXiv-Preprints -- reine Preprints jedoch nicht Teil der Untersuchung => rausfiltern: Spalte 'journal' filtern nach "arXiv" + in 'edit' Notiz ergänzen 'delete (arXiv)'
 * in IEEE-Export fehlt mitunter Angabe Verlag -> Spalte 'databaseID' filtern nach "IEEE" + in 'publisher' prüfen, ob Angabe Verlag vorhanden (ggf. manuell "Institute of Electrical and Electronics Engineers (IEEE)" eintragen)
 * in Datenbankergebnissen mitunter auch Dokumententypen enthalten, die nicht Gegenstand der Untersuchung sind (book chapter) => rausfiltern: Spalte 'DOI' filtern nach "978" (ggf. cross-check via Spalte 'journal': wirklich Buchkapitel?) + in 'edit' Notiz ergänzen 'delete (book chapter)'
 * gewisse Artikeltypen nicht relevant -> Einigung in Vorjahren: "Correction", "Editorial" ausschließen -- "Comment...", "Reply...", "Response..." behalten => Spalte 'title' suchen nach "Correction", "Editorial" + Titel prüfen, ob Suchwörter nicht zufällig vorkommen + in 'edit' Notiz ergänzen 'delete (Correction/Editorial)'
@@ -85,7 +85,7 @@ if ra:
 
 ## Dubletten
 
-* Hintergrund: Check in Pyhton-Skript beruht auf einfachem Zeichenabgleich für 1) DOIs, 2) Author/Title (vgl. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf)). Einige Datenbanken geben DOI nicht an, obwohl es sie gibt - Abgleich Autor/Titel ist fehleranfällig.
+* Hintergrund: Check in Pyhton-Skript beruht auf einfachem Zeichenabgleich für 1) DOIs, 2) Author/Title (vgl. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf)). Einige Datenbanken geben DOI nicht an, obwohl es sie gibt -- Abgleich Autor/Titel ist fehleranfällig.
 * Es macht vom Zeitaufwand her Sinn, Fälle A + B in dieser Reihenfolge zu behandeln
 
 ### Fall A: DOIs korrigiert/ergänzt
@@ -182,7 +182,7 @@ forEach(value.parseJson()['oa_locations'], v,
 * Mit dieser Transformation werden verschiedene Felder zu Repository-Versionen zusammengefasst; Einträge für mehrere Repos durch `||` getrennt. Für Auswertung werden Einträge für mehrere Repositorien später separat aufbereitet (nicht in OR).
 * Bsp. für Output: `Evidence: oa repository (via OAI-PMH doi match) -- Host-type: repository -- Landing page: http://depositonce.tu-berlin.de/handle/11303/6153.2 -- PDF-Link: https://depositonce.tu-berlin.de//bitstream/11303/6153.2/17/Documentation.pdf -- License: cc-by-nc-sa -- Version: submittedVersion -- Repository: Technische Universität Berlin - Deposit Once`
 
-* Nacharbeit manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green"
+* Nacharbeit für Spalte Unpaywall[OARepos] manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green"
 
 * jetzt wollen wir die Fälle identifizieren, für die OA-Version über ein Berliner Repo verfügbar sind
 * Dafür zunächst (leere) Hilfsspalte für Berliner Repos anlegen:
@@ -221,10 +221,31 @@ falls ein Artikel über mehrere Berliner Repos verfügbar: Domains mit Trennzeic
 
 ## APC: exchange rate
 
-xe.com (2017-01-01) - xe.com exchange rate xe.com as of 01.01.2017
-xe.com (2018-09-22) - xe.com exchange rate xe.com as of 22.09.2018
-APC in EUR (2017-01-01) - DOAJ, xe.com APC amount according to DOAJ as of 01.01.2017 (VAT not included)
-APC in EUR (2018-09-22) - DOAJ, xe.com APC amount according to DOAJ as of 22.09.2018 (VAT not included)
+* ungefähre Einschätzung der APC-Kosten auf Basis APC-Angaben aus DOAJ (warum ungefähr? Angaben können veraltet sein; nur Listenpreise = Rabatte etc. nicht berücksichtigt), dort in Originalwährung angegeben -> Konvertierung in Euro in Vergangenheit auf Basis der Wechselkurstabellen von xe.com
+* theoretisch könnte dafür auch API-Abfrage gestellt werden -- allerdings i.d.R. zeitaufwändiger als manuelles Erfassen der Umrechnungskurse
+* in letzten Jahren immer 2 Werte ermittelt: Umrechnungskurse für a) 1. Januar des Untersuchungsjahres und b) Datum der Auswertung -> 2 neue Spalten für Umrechnungskurse anlegen:
+
+**APC Currency** -> Edit column -> Add column based on this column -> Spaltenname: **xe.com (2018-01-01)** / Expression: "x"
+
+*für aktuelle Umrechnungskurse Datum der Abfrage in Spaltennamen notieren!*
+
+**APC Currency** -> Edit column -> Add column based on this column -> Spaltenname: **xe.com (2019-xx-xx)** / Expression: "x"
+
+* Spalte 'APC Currency' (= Wert DOAJ) + 2 Spalten für Umrechnungskurse (z.B. 'xe.com (2018-01-01)') facettieren -> in 'APC Currency' jeweils Währung auswählen und Wert für Umrechnungskurs erfassen -> historische Kurse s. <https://www.xe.com/currencytables/> (dort Wert aus 'EUR per Unit')
+
+* im Folgenden können die APC-Kosten in EUR umgerechnet werden:
+
+**APC Currency** -> Edit column -> Add column based on this column -> **APC in EUR (2018-01-01)**
+
+`toNumber(cells["APC Amount"].value) * toNumber(cells["xe.com (2018-01-01)"].value)`
+
+* Trennzeichnen Dezimalstelle anpassen (in OR ".", wir wollen ","):
+
+**APC in EUR (2018-01-01)** -> Edit cells -> Transform
+
+`toString(value).replace(".",",")`
+
+*analog verfahren für 2. APC-Spalte, aber Anpassung Spaltennamen erforderlich!*
 
 
 ## Lizenzangaben
@@ -291,7 +312,7 @@ Einträge in 'Crossref license' nach und nach in Facette auswählen -> für Face
 
 ### d) Unpaywall-Daten auslesen
 
-* In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC - in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
+* In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC -- in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
 * Daten auslesen:
 
 **Unpaywall** -> Edit column -> Add column based on this column -> **Unpaywall[bestOA.license]**
