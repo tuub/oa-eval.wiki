@@ -343,4 +343,5 @@ OA status
 
 # Nacharbeiten
 
+leading/trailing whitespace für alle Spalten entfernen
 Anonymisierung
