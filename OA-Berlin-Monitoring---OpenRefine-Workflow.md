@@ -78,10 +78,10 @@ if ra:
   - "ERROR" -> API-Aufruf konnte nicht korrekt verarbeitet werden (ggf. manuell prüfen oder, wenn es viele sind, erneuter API-Aufruf für diese Fälle)
   - "DOI does not exist" -> angefragte DOI nicht registriert (mögliche Gründe: DOI syntaktisch inkorrekt in Ausgangsdaten; Fehler bei Registrierung)
   - "Crossref" (oder "DataCite" etc.) -> Name der DOI-Registrierungsagentur
-* Für DOIs mit Status "DOI does not exist": manuell prüfen + ggf. ergänzen/ersetzen
-  - entweder direkt ('edit cell') + in 'edit' Notiz 'DOI added manually' bzw. 'DOI corrected manually'
+* Für DOIs mit Status "ERROR" + "DOI does not exist": manuell prüfen + ggf. ergänzen/ersetzen
+  - entweder direkt ('edit cell') + in Spalten 'edit' + 'notes' Notiz 'DOI added manually.' bzw. 'DOI corrected manually.'
   - oder: diese Fälle exportieren (xlsx) und ggf. Unterstützung suchen (in "edit" Bearbeitungsnotizen erfassen, s.o.); danach Ergebnis als separates OR-Projekt anlegen + über [GREL Funktion cell.cross](https://github.com/OpenRefine/OpenRefine/wiki/GREL-Other-Functions) Daten in Spalten DOI/edit einlesen
-
+  - sofern DOI nicht erfolgreich korrigiert werden kann: in Spalte 'notes' Eintrag "DOI error (not registered)." erfassen
 
 ## Dubletten
 
@@ -182,7 +182,7 @@ forEach(value.parseJson()['oa_locations'], v,
 * Mit dieser Transformation werden verschiedene Felder zu Repository-Versionen zusammengefasst; Einträge für mehrere Repos durch `||` getrennt. Für Auswertung werden Einträge für mehrere Repositorien später separat aufbereitet (nicht in OR).
 * Bsp. für Output: `Evidence: oa repository (via OAI-PMH doi match) -- Host-type: repository -- Landing page: http://depositonce.tu-berlin.de/handle/11303/6153.2 -- PDF-Link: https://depositonce.tu-berlin.de//bitstream/11303/6153.2/17/Documentation.pdf -- License: cc-by-nc-sa -- Version: submittedVersion -- Repository: Technische Universität Berlin - Deposit Once`
 
-* Nacharbeit für Spalte Unpaywall[OARepos] manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green"
+* Nacharbeit für Spalte Unpaywall[OARepos] manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green."
 
 * jetzt wollen wir die Fälle identifizieren, für die OA-Version über ein Berliner Repo verfügbar sind
 * Dafür zunächst (leere) Hilfsspalte für Berliner Repos anlegen:
@@ -310,6 +310,8 @@ Einträge in 'Crossref license' nach und nach in Facette auswählen -> für Face
 
 * womöglich gibt es keine Fälle mehr, in denen Verlage Lizenzangabe in falsches Feld packen? Dann kann die Spalte 'CR-ass' auch wieder gelöscht werden. Falls es hier doch noch Lizenzangaben gibt: Wert übernehmen in Spalte 'Crossref license', Kurzform in 'licence' und Lizenzquelle in 'license source' eintragen (s.o.)
 
+* sofern CC-Lizenz in Crossref gefunden wurde: in Spalte 'notes' Eintrag "Identified via Crossref." ergänzen
+
 ### d) Unpaywall-Daten auslesen
 
 * In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC -- in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
@@ -347,14 +349,25 @@ a) **OA status = hybrid**
 
 (Status "gold" nicht überschreiben, ggf. cross-check mit `OA status != gold` + `license = CC*`)
 
-b) **OA status = green**
+b) **OA status = green** -> *dafür relevant, dass vorab Einträge in Spalte 'Unpaywall[OA Repos]' bereinigt wurden (".com")*
 
 `OA status != gold OR hybrid` + `Unpaywall[is_oa] = TRUE` + `Unpaywall[OA Repos] != BLANK`
 
-*dafür relevant, dass vorab Einträge in Spalte 'Unpaywall[OA Repos]' bereinigt wurden (".com")*
-
+* **Notiz ergänzen**: für Artikel mit Status "hybrid" bzw. "green" -> in Spalte 'notes' Eintrag "Identified via Unpaywall." ergänzen
 
 ## Institution corresponding author
+
+verify multiple entries, filter for domain names -- watch out for false friends (eg "campus berlin buch" - leibniz inst. instead of charité)
+
+script analyzes affiliation data for corresponding
+author using institution names set up in script;
+short name for respective (Berlin) institution is
+given here (otherwise None); e-mail addresses
+anonymized (xxx@[domain])
+articles with multiple entries checked manually to
+confirm multiple corresponding authors; search for
+Berlin e-mail domains in e-mail and manual check
+for corresponding author
 
 # Nacharbeiten
 
