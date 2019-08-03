@@ -250,7 +250,7 @@ falls ein Artikel über mehrere Berliner Repos verfügbar: Domains mit Trennzeic
 
 ## Lizenzangaben
 
-* Ziel ist standardisierter Eintrag in Spalte 'licence' (Kurzform, etwa "CC BY"), auf deren Basis später ausgewertet werden kann!
+* Ziel ist standardisierter Eintrag in Spalte 'licence' (Kurzform, etwa "CC BY"), auf deren Basis später einerseits OA-Status und Daten insgesamt ausgewertet werden können!
 
 ### a) Hilfsspalten, konsolidieren
 
@@ -336,7 +336,22 @@ publisher (normalize, check for null) + publisher group
 
 ? journal
 
-OA status
+### OA status
+
+* Status "gold" bereits markiert von Python-Skript (ggf. cross-check mit Spalte 'notes' -> "Identified via DOAJ."
+* Sofern Unpaywall nicht mit Python abgefragt wurde: alle Angaben durch Filtern/Facettieren in Spalte 'OA status' nachtragen (sonst "nur" neu identifizierte Werte) nachtragen -- in dieser Reihenfolge (!)
+
+a) **OA status = hybrid**
+
+`Unpaywall[is_oa] = TRUE` + `Unpaywall[host_type] = publisher` + `license = CC*`
+
+(Status "gold" nicht überschreiben, ggf. cross-check mit `OA status != gold` + `license = CC*`)
+
+b) **OA status = green**
+
+`OA status != gold OR hybrid` + `Unpaywall[is_oa] = TRUE` + `Unpaywall[OA Repos] != BLANK`
+
+*dafür relevant, dass vorab Einträge in Spalte 'Unpaywall[OA Repos]' bereinigt wurden (".com")*
 
 
 ## Institution corresponding author
