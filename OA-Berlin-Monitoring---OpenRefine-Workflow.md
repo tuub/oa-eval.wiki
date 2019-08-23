@@ -370,10 +370,10 @@ Spalten **publisher**, **ISSN** + **journal** -> Facet -> Text facet
 
 für folgende Formen den Wert in **publisher group** ersetzen mit Verlagsgruppe (ggf. vorab nach weiteren Imprints in Verlagsnamen suchen, die in Vorjahren nicht enthalten waren):
 
-  – *Wiley*: American Geophysical Union (AGU); International Union of Crystallography (IUCr); John Wiley and Sons; Wiley; Wiley-Blackwell; Wiley-VCH)
-  – *Springer Nature*: Nature Publishing Group; Springer; Springer Healthcare; Springer Heidelberg; Springer International Publishing; Springer Medizin; Springer Nature; Springer New York; Springer Singapore; Springer-VDI-Verlag
-  – *Wolters Kluwer*: Medknow Publications; Ovid Technologies (Wolters Kluwer Health); Wolters Kluwer
-  – *IOP Publishing*: IOP Publishing; American Astronomical Society; Japan Society of Applied Physics
+  - *Wiley*: American Geophysical Union (AGU); International Union of Crystallography (IUCr); John Wiley and Sons; Wiley; Wiley-Blackwell; Wiley-VCH)
+  - *Springer Nature*: Nature Publishing Group; Springer; Springer Healthcare; Springer Heidelberg; Springer International Publishing; Springer Medizin; Springer Nature; Springer New York; Springer Singapore; Springer-VDI-Verlag
+  - *Wolters Kluwer*: Medknow Publications; Ovid Technologies (Wolters Kluwer Health); Wolters Kluwer
+  - *IOP Publishing*: IOP Publishing; American Astronomical Society; Japan Society of Applied Physics
 
 ### OA status
 
@@ -409,4 +409,5 @@ for corresponding author
 # Nacharbeiten
 
 leading/trailing whitespace für alle Spalten entfernen
+
 Anonymisierung
