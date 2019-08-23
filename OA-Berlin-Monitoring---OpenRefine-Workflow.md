@@ -334,9 +334,46 @@ Einträge in 'Unpaywall[bestOA.license]' nach und nach in Facette auswählen -> 
 
 ## Normalisierung
 
+* Namensformen für Zeitschriften + Verlag sind so aufgeführt wie in Datenbanken indexiert (mitunter Feld auch mal leer) -- Ausnahme: für Gold OA Journale wird Verlagsname ersetzt mit Angabe aus DOAJ
+* in Vergangenheit wurden Zeitschriftentitel vereinheitlicht - aber in letzten 2 Jahren nicht ausgewertet, ggf. also verzichtbar (Vorgehen analog zu Spalte **publisher**)
+
+### Verlage
+
+#### Artikel ohne Verlagsangabe
+
+* Spalte **publisher** filtern, um Artikel mit fehlenden Angaben zu identifizieren -> ISSN look-up, um Verlagsnamen zu ergänzen (z.B. [ZDB](http://zdb-katalog.de), [EZB](http://ezb.uni-regensburg.de), [WorldCat](http://worldcat.org))
 publisher (normalize, check for null) + publisher group 
 
-? journal
+**publisher** -> Facet -> Customized facets -> Facet by blank => `true`
+
+Spalten **publisher**, **ISSN** + **journal** -> Facet -> Text facet
+
+* ermittelten Verlagsnamen in Spalte **publisher** eintragen (über *edit cell* oder en bloc pro Zeitschrift)
+* in Vergangenheit konnte für einige wenige Artikel Verlag nicht ermittelt werden und musste frei bleiben (Pub.jahr 2017 final: 17 Fälle)
+
+#### Verlagsnamen normalisieren
+
+* in Cloud liegt xlsx, auf deren Basis Normalisierung abgekürzt wurde, in dem normalisierte Werte von Vorjahresauswertung "gemappt" werden -> Unterordner "_EDIT-output-files": OABerlin2016_data_xlsx_publishedData2016-cross-with-original-input-data_normalizeJOURNAL-PUBLISHER.xlsx
+* als separates OR-Projekt anlegen + über [GREL Funktion cell.cross](https://github.com/OpenRefine/OpenRefine/wiki/GREL-Other-Functions) Daten in neue Spalte **publisher_reconciled** einlesen
+* Rest ist Fleißarbeit: Facette für Spalte **publisher_reconciled** anlegen, Einträge prüfen und manuell Schreibformen angleichen
+* (Spalte **publisher** mit Originalwert kann ganz am Ende gelöscht werden, bis Fertigstellung sicherheitshalber als Hilfsspalte behalten)
+
+#### Verlagsgruppe (publisher group)
+
+* einige Verlagsgruppen haben verschiedene Imprints. Um Auswertung auf Ebene der Verlagsgruppe zu ermöglichen, ist neue Spalte **publisher group** anzulegen: Standardmäßig wird dabei zunächst einfach der Wert der Ausgangsspalte übernommen und dann manuell in neuer Spalte Verlagsgruppe für bestimmte Verlage/Imprints ergänzt
+
+**publisher_reconciled** -> Edit column -> Add column based on this column... -> **publisher group**
+
+**publisher_reconciled** -> Text facet
+
+**publisher group** -> Text facet
+
+für folgende Formen den Wert in **publisher group** ersetzen mit Verlagsgruppe (ggf. vorab nach weiteren Imprints in Verlagsnamen suchen, die in Vorjahren nicht enthalten waren):
+
+  – Wiley: American Geophysical Union (AGU); International Union of Crystallography (IUCr); John Wiley and Sons; Wiley; Wiley-Blackwell; Wiley-VCH)
+  – Springer Nature: Nature Publishing Group; Springer; Springer Healthcare; Springer Heidelberg; Springer International Publishing; Springer Medizin; Springer Nature; Springer New York; Springer Singapore; Springer-VDI-Verlag
+  – Wolters Kluwer: Medknow Publications; Ovid Technologies (Wolters Kluwer Health); Wolters Kluwer
+  – IOP Publishing: IOP Publishing; American Astronomical Society; Japan Society of Applied Physics
 
 ### OA status
 
