@@ -394,17 +394,19 @@ b) **OA status = green** -> *dafür relevant, dass vorab Einträge in Spalte 'Un
 
 ## Institution corresponding author
 
-verify multiple entries, filter for domain names -- watch out for false friends (eg "campus berlin buch" - leibniz inst. instead of charité)
+* Skript analysiert Affiliationsangaben für corresponding author auf Basis der Namensformen, die pro Inst. in Skript angesetzt werden -- bzw. Inst. wurde manuell ermittelt ('docstobechecked.txt') -> in Spalter wird Kurzform der jeweiligen Inst. ausgegeben (z.B. "FU") - bzw. "None"
 
-script analyzes affiliation data for corresponding
-author using institution names set up in script;
-short name for respective (Berlin) institution is
-given here (otherwise None); e-mail addresses
-anonymized (xxx@[domain])
-articles with multiple entries checked manually to
-confirm multiple corresponding authors; search for
-Berlin e-mail domains in e-mail and manual check
-for corresponding author
+### Mehrfachaffiliation
+
+* automatische Detektion Institution bei Mehrfachaffiliation sehr fehleranfällig: Spalte **Institution corresponding author** facettieren, Einträge mit mehreren Berliner Inst. auswählen -> Mehrfachangaben manuell verifizieren (Artikel aufrufen) + ggf. Eintrag in **Institution corresponding author** korrigieren (watch out for false friends, eg "campus berlin buch" = leibniz inst. statt Charité)
+
+### Inst. ergänzen
+
+* mitunter wurde vom Skript nicht automatisiert erkannt, dass Artikel corr. author von einer Berlin Inst. hat -> cross-check: in Spalte **e-mail** -> Filter for domain names:
+  * hu-berlin.de
+  * fu-berlin.de
+  * tu-berlin.de
+  * ...
 
 # Nacharbeiten
 
