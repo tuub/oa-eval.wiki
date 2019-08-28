@@ -394,22 +394,51 @@ b) **OA status = green** -> *dafür relevant, dass vorab Einträge in Spalte 'Un
 
 ## Institution corresponding author
 
-* Skript analysiert Affiliationsangaben für corresponding author auf Basis der Namensformen, die pro Inst. in Skript angesetzt werden -- bzw. Inst. wurde manuell ermittelt ('docstobechecked.txt') -> in Spalter wird Kurzform der jeweiligen Inst. ausgegeben (z.B. "FU") - bzw. "None"
+* Skript analysiert Affiliationsangaben für corresponding author auf Basis der Namensformen, die pro Inst. in Skript angesetzt werden -- bzw. Inst. wurde manuell ermittelt ('docstobechecked.txt') -> in Spalte **found name variant** wird Kurzform der jeweiligen Inst. ausgegeben (z.B. "FU") - bzw. "None"
 
 ### Mehrfachaffiliation
 
-* automatische Detektion Institution bei Mehrfachaffiliation sehr fehleranfällig: Spalte **Institution corresponding author** facettieren, Einträge mit mehreren Berliner Inst. auswählen -> Mehrfachangaben manuell verifizieren (Artikel aufrufen) + ggf. Eintrag in **Institution corresponding author** korrigieren (watch out for false friends, eg "campus berlin buch" = leibniz inst. statt Charité)
+* automatische Detektion Institution bei Mehrfachaffiliation sehr fehleranfällig: Spalte **found name variant** facettieren, Einträge mit mehreren Berliner Inst. auswählen -> Mehrfachangaben manuell verifizieren (Artikel aufrufen) + ggf. Eintrag in **found name variant** korrigieren (watch out for false friends, eg "campus berlin buch" = leibniz inst. statt Charité)
 
-### Inst. ergänzen
+### Institution corr. author ergänzen
 
-* mitunter wurde vom Skript nicht automatisiert erkannt, dass Artikel corr. author von einer Berlin Inst. hat -> cross-check: in Spalte **e-mail** -> Filter for domain names:
-  * hu-berlin.de
+* mitunter wurde vom Skript nicht automatisiert erkannt, dass Artikel corr. author von einer Berlin Inst. hat -> cross-check:
+
+Spalte **found name variant** facettieren + "None" bzw. leere auswählen
+
+Spalte **e-mail** -> Filter for domain names:
+
+  * ash-berlin.eu
+  * charite.de
+  * beuth-hochschule.de
   * fu-berlin.de
+  * hu-berlin.de
+  * htw-berlin.de
+  * hwr-berlin.de
   * tu-berlin.de
-  * ...
+  * udk-berlin.de
 
-# Nacharbeiten
+* Affiliation corr. author nach Vorlage Artikel verifizieren + ggf. in Spalte **found name variant** jeweilige Kurzform der Inst. nachtragen
 
-leading/trailing whitespace für alle Spalten entfernen
+# Nacharbeiten für Datenveröffentlichung
 
-Anonymisierung
+* Whitespace für alle Spalten entfernen:
+
+**SPALTE** -> Edit cells -> Common transforms -> Trim leading and trailing whitespace
+
+* Spalten bereinigen/umbenennen zwecks besserer Verständlichkeit (**SPALTE** -> Edit column -> Rename this column)
+  * Spalte umbenennen: **found name variant** -> **institution of corr. author**
+  * Spalte umbenennen: **OA-Status** -> **OA status**
+  * Spalte umbenennen: **databaseID** -> **database name**
+  * Spalte löschen: **all identified name variants**
+
+* Anonymisierung Mailadressen (Ziel: Schreibweise der Adressen z.B. "xxx@tu-berlin.de"): für Spalten **e-mail** + **institution of corr. author** (anfangs Spaltenname **found name variant**) + **corresponding author** + **affiliations** mit grep
+
+**e-mail** -> Edit Cells -> Transform... 
+
+```
+value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")
+```
+
+* Hilfsspalte **edit** / **notes**
+[TODO]
