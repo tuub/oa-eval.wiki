@@ -406,17 +406,9 @@ b) **OA status = green** -> *dafür relevant, dass vorab Einträge in Spalte 'Un
 
 Spalte **found name variant** facettieren + "None" bzw. leere auswählen
 
-Spalte **e-mail** -> Filter for domain names:
+**e-mail** -> Text filter 
 
-  * ash-berlin.eu
-  * charite.de
-  * beuth-hochschule.de
-  * fu-berlin.de
-  * hu-berlin.de
-  * htw-berlin.de
-  * hwr-berlin.de
-  * tu-berlin.de
-  * udk-berlin.de
+*jeweils für domain names*: ash-berlin.eu ; charite.de; beuth-hochschule.de ; fu-berlin.de ; hu-berlin.de ; htw-berlin.de ; hwr-berlin.de ; tu-berlin.de ; udk-berlin.de
 
 * Affiliation corr. author nach Vorlage Artikel verifizieren + ggf. in Spalte **found name variant** jeweilige Kurzform der Inst. nachtragen
 
