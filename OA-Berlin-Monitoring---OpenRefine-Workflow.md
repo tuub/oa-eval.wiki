@@ -206,7 +206,7 @@ falls ein Artikel über mehrere Berliner Repos verfügbar: Domains mit Trennzeic
 
 * Wurde in vergangenen Jahren abgefragt, um Angaben zu freier Lizenz zu bekommen (wichtig für OA-Status) bzw. fehlende Einträge zu Verlag/Journal zu ergänzen.
 * Abfrage kann bei ca. 10.000 DOIs mehrere Stunden dauern :coffee: -> Empfehlung: erst für kleine Menge testen (in OR 3.0 gab es Probleme mit HTTPS -- dann besser http:// in base URL angeben) und wenn Test erfolgreich Abfrage über Nacht laufen lassen
-* für API-Aufruf Mailadresse ergänzen! (dann geht Abfrage schneller, vgl.  [Doku](https://github.com/CrossRef/rest-api-doc#good-manners--more-reliable-service)
+* für API-Aufruf Mailadresse ergänzen! (dann geht Abfrage schneller, vgl.  [Doku](https://github.com/CrossRef/rest-api-doc#good-manners--more-reliable-service))
 
 **DOI** -> Edit column -> Add column by fetching URLs... -> **CR**
 
@@ -391,6 +391,7 @@ b) **OA status = green** -> *dafür relevant, dass vorab Einträge in Spalte 'Un
 `OA status != gold OR hybrid` + `Unpaywall[is_oa] = TRUE` + `Unpaywall[OA Repos] != BLANK`
 
 * **Notiz ergänzen**: für Artikel mit Status "hybrid" bzw. "green" -> in Spalte 'notes' Eintrag "Identified via Unpaywall." ergänzen
+* alle anderen einheitlich markieren - in Vorjahren Angabe "None", für Auswertung sinnvoll wäre auch "closed"
 
 ## Institution corresponding author
 
@@ -412,7 +413,7 @@ Spalte **found name variant** facettieren + "None" bzw. leere auswählen
 
 * Affiliation corr. author nach Vorlage Artikel verifizieren + ggf. in Spalte **found name variant** jeweilige Kurzform der Inst. nachtragen
 
-# Nacharbeiten für Datenveröffentlichung
+# Nacharbeiten für Auswertung/Datenveröffentlichung
 
 * Whitespace für alle Spalten entfernen:
 
@@ -424,7 +425,7 @@ Spalte **found name variant** facettieren + "None" bzw. leere auswählen
   * Spalte umbenennen: **databaseID** -> **database name**
   * Spalte löschen: **all identified name variants**
 
-* Anonymisierung Mailadressen (Ziel: Schreibweise der Adressen z.B. "xxx@tu-berlin.de"): für Spalten **e-mail** + **institution of corr. author** (anfangs Spaltenname **found name variant**) + **corresponding author** + **affiliations** mit grep
+* Anonymisierung Mailadressen (Ziel: Schreibweise der Adressen z.B. "xxx@tu-berlin.de"): für Spalten **e-mail** + **institution of corr. author** (anfangs Spaltenname **found name variant**) + **corresponding author** + **affiliations** mit regex
 
 **e-mail** -> Edit Cells -> Transform... 
 
@@ -432,5 +433,11 @@ Spalte **found name variant** facettieren + "None" bzw. leere auswählen
 value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")
 ```
 
-* Hilfsspalte **edit** / **notes**
-[TODO]
+* Hilfsspalte **edit** / **notes** konsolidieren:
+  * vgl. Angaben in [Datendokumentation 2017, S. 6/7](https://depositonce.tu-berlin.de/bitstream/11303/8738/9/OABerlin_2017_data-description.pdf): wünschenswert, dass Bearbeitungschritte/Quellen für bestimmte Angaben analog nachvollziehbar sind...
+
+* Sortierung Spalten anpassen (analog zu Vorjahr)
+
+# Nacharbeiten Excel: Repo-Datei
+
+*to do* Beschreibung, wie auf Basis der finalen Datei und mithilfe von PowerQuery zusätzliche Excel-Datei mit gesondert aufbereiteten Repo-Daten (Spalte "Unpaywall[OARepos]") erstellt wird (vgl. für 2017 "OABerlin2017_data_repositories.xlsx")
