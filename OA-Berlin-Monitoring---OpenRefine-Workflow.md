@@ -129,27 +129,27 @@ if(isNotNull(value),
 
 * vgl. [Unpaywall Data Format](https://unpaywall.org/data-format) (Stand Juli 2019: diese Doku nicht ganz auf neuestem Stand, in REST-API gibt es noch weitere Felder, u.a. neues Feld "repository_institution")
 
-**DOI** -> Add column based on this column -> **Unpaywall[is_oa]**
+**Unpaywall** -> Add column based on this column -> **Unpaywall[is_oa]**
 
 `value.parseJson().is_oa`
 
-**DOI** -> Add column based on this column -> **Unpaywall[journal_is_oa]**
+**Unpaywall** -> Add column based on this column -> **Unpaywall[journal_is_oa]**
 
 `value.parseJson().journal_is_oa`
 
-**DOI** -> Add column based on this column -> **Unpaywall[bestOA.evidence]**
+**Unpaywall** -> Add column based on this column -> **Unpaywall[bestOA.evidence]**
 
 `value.parseJson().best_oa_location.evidence`
 
-**DOI** -> Add column based on this column -> **Unpaywall[bestOA.host_type]**
+**Unpaywall** -> Add column based on this column -> **Unpaywall[bestOA.host_type]**
 
 `value.parseJson().best_oa_location.host_type`
 
-**DOI** -> Add column based on this column -> **Unpaywall[bestOA.license]**
+**Unpaywall** -> Add column based on this column -> **Unpaywall[bestOA.license]**
 
 `value.parseJson().best_oa_location.license`
 
-**DOI** -> Add column based on this column -> **Unpaywall[bestOA]**
+**Unpaywall** -> Add column based on this column -> **Unpaywall[bestOA]**
 
 ```
 'Evidence: ' + value.parseJson()['best_oa_location'].evidence
@@ -161,7 +161,7 @@ if(isNotNull(value),
 * mit dieser Transformation werden verschiedene Felder für die sog. beste OA-Version zusammengefasst
 * Bsp. für Output: `Evidence: open (via page says license) -- Host Type: publisher -- License: cc-by -- URL: https://aip.scitation.org/doi/pdf/10.1063/1.5004147 -- Version: publishedVersion`
 
-**DOI** -> Add column based on this column -> **Unpaywall[OARepos]** 
+**Unpaywall** -> Add column based on this column -> **Unpaywall[OARepos]** 
 
 ```
 forEach(value.parseJson()['oa_locations'], v,
