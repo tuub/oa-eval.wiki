@@ -161,7 +161,7 @@ if(isNotNull(value),
 * mit dieser Transformation werden verschiedene Felder für die sog. beste OA-Version zusammengefasst
 * Bsp. für Output: `Evidence: open (via page says license) -- Host Type: publisher -- License: cc-by -- URL: https://aip.scitation.org/doi/pdf/10.1063/1.5004147 -- Version: publishedVersion`
 
-**Unpaywall** -> Add column based on this column -> **Unpaywall[OARepos]** 
+**Unpaywall** -> Add column based on this column -> **Unpaywall[OA Repos]** 
 
 ```
 forEach(value.parseJson()['oa_locations'], v,
@@ -182,7 +182,7 @@ forEach(value.parseJson()['oa_locations'], v,
 * Mit dieser Transformation werden verschiedene Felder zu Repository-Versionen zusammengefasst; Einträge für mehrere Repos durch `||` getrennt. Für Auswertung werden Einträge für mehrere Repositorien später separat aufbereitet (nicht in OR).
 * Bsp. für Output: `Evidence: oa repository (via OAI-PMH doi match) -- Host-type: repository -- Landing page: http://depositonce.tu-berlin.de/handle/11303/6153.2 -- PDF-Link: https://depositonce.tu-berlin.de//bitstream/11303/6153.2/17/Documentation.pdf -- License: cc-by-nc-sa -- Version: submittedVersion -- Repository: Technische Universität Berlin - Deposit Once`
 
-* Nacharbeit für Spalte Unpaywall[OARepos] manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green."
+* Nacharbeit für Spalte Unpaywall[OA Repos] manuell erforderlich: Suche nach `.com` -> wenn Unpaywall es falsch markiert und a) als Host-Typ `repository` zugewiesen hat, obwohl es sich um Eintrag für Version über Verlag handelt + und es b) nicht noch andere OA-Versionen gibt, die wirklich über Repo verfügbar sind, sollte der Artikel später nicht als "grün" gekennzeichnet werden => in Spalte `notes` erfassen: "Unpaywall flags free version on publisher website as 'repository' version; not counted as green."
 
 * jetzt wollen wir die Fälle identifizieren, für die OA-Version über ein Berliner Repo verfügbar sind
 * Dafür zunächst (leere) Hilfsspalte für Berliner Repos anlegen:
@@ -440,4 +440,4 @@ value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")
 
 # Nacharbeiten Excel: Repo-Datei
 
-*to do* Beschreibung, wie auf Basis der finalen Datei und mithilfe von PowerQuery zusätzliche Excel-Datei mit gesondert aufbereiteten Repo-Daten (Spalte "Unpaywall[OARepos]") erstellt wird (vgl. für 2017 "OABerlin2017_data_repositories.xlsx")
+*to do* Beschreibung, wie auf Basis der finalen Datei und mithilfe von PowerQuery zusätzliche Excel-Datei mit gesondert aufbereiteten Repo-Daten (Spalte "Unpaywall[OA Repos]") erstellt wird (vgl. für 2017 "OABerlin2017_data_repositories.xlsx")
