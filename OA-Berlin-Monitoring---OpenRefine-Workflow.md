@@ -169,14 +169,13 @@ if(isNotNull(value.parseJson()['best_oa_location']),
 ```
 forEach(value.parseJson()['oa_locations'], v,
   if(v['host_type'] == 'repository',
-    'Evidence: ' + v['evidence']
-    + ' -- Host-type: ' + v['host_type']
-    + ' -- Landing page: ' + v['url_for_landing_page']
-    + ' -- PDF-Link: ' + v['url_for_pdf']
-    + ' -- License: ' + v['license']
-    + ' -- Version: ' + v['version']
-    + ' -- Repository: ' + v['repository_institution'],
-    
+    'Evidence: '           + toString(v['evidence'])
+    + ' -- Host-type: '    + toString(v['host_type'])
+    + ' -- Landing page: ' + toString(v['url_for_landing_page'])
+    + ' -- PDF-Link: '     + toString(v['url_for_pdf'])
+    + ' -- License: '      + toString(v['license'])
+    + ' -- Version: '      + toString(v['version'])
+    + ' -- Repository: '   + toString(v['repository_institution']),
     null
     )
 ).uniques().join(' || ')
