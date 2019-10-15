@@ -152,11 +152,11 @@ if(isNotNull(value),
 **Unpaywall** -> Add column based on this column -> **Unpaywall[bestOA]**
 
 ```
-'Evidence: ' + value.parseJson()['best_oa_location'].evidence
-+ ' -- Host Type: ' + value.parseJson()['best_oa_location']['host_type']
-+ ' -- License: ' + value.parseJson()['best_oa_location']['license']
-+ ' -- URL: ' + value.parseJson()['best_oa_location'].url
-+ ' -- Version: ' + value.parseJson()['best_oa_location']['version']`
+'Evidence: ' + toString(value.parseJson()['best_oa_location'].evidence)
++ ' -- Host Type: ' + toString(value.parseJson()['best_oa_location']['host_type'])
++ ' -- License: ' + toString(value.parseJson()['best_oa_location']['license'])
++ ' -- URL: ' + toString(value.parseJson()['best_oa_location'].url)
++ ' -- Version: ' + toString(value.parseJson()['best_oa_location']['version'])
 ```
 * mit dieser Transformation werden verschiedene Felder für die sog. beste OA-Version zusammengefasst
 * Bsp. für Output: `Evidence: open (via page says license) -- Host Type: publisher -- License: cc-by -- URL: https://aip.scitation.org/doi/pdf/10.1063/1.5004147 -- Version: publishedVersion`
