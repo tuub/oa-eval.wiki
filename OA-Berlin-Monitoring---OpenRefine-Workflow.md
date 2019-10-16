@@ -442,4 +442,51 @@ value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")
 
 # Nacharbeiten Excel: Repo-Datei
 
-*to do* Beschreibung, wie auf Basis der finalen Datei und mithilfe von PowerQuery zusätzliche Excel-Datei mit gesondert aufbereiteten Repo-Daten (Spalte "Unpaywall[OA Repos]") erstellt wird (vgl. für 2017 "OABerlin2017_data_repositories.xlsx")
+Was ist zu tun? auf Basis der finalen Datei und mithilfe von PowerQuery wir zusätzliche Excel-Datei mit gesondert aufbereiteten Repo-Daten (Spalte "Unpaywall[OA Repos]") erstellt
+
+1. Excel öffnen -> Reiter „Daten“ -> „Neue Abfrage“ -> „Aus Datei“ -> „Aus Arbeitsmappe“ -> Datei + gewünschtes Tabellenblatt auswählen -> „Bearbeiten“
+2. Alle weiteren Schritte laufen im Power Query Editor!
+3. Nicht benötigte Spalten löschen -> übrig bleiben sollen auf jeden Fall: `index, authors, title, OA status, DOI, publisher, publisher group, institution of corr. author, notes, Unpaywall[OA Repos], Berlin Inst. Repositories`
+
+4. Spalte ‚Unpaywall[OA Repos]‘ duplizieren (Originalwert bleibt somit erhalten, nur sicherheitshalber)
+5. Spalte ‚Unpaywall[OA Repos] - Kopie‘ filtern nach Zellen mit Inhalt: für Wert „(NULL)“ bzw. „(leer“) deaktivieren (Hintergrund: uns interessieren an der Stelle nur Einträge, für die es auch Repo-Version gibt) 
+6.	Spalte ‚Unpaywall[OA Repos] - Kopie‘ teilen: Spalte nach Trennzeichen teilen
+  * Benutzerdefiniert: Trennzeichen „ || “ (mit Leerzeichen)
+  * Aufteilen: bei jedem Vorkommen des Zeichens
+  * Erweiterte Optionen: Aufteilen in Spalten
+
+7. Alle Spalten ‚index‘ bis ‚Berlin Inst. Repositories‘ auswählen -> Rechtsklick -> Andere Spalten entpivotieren
+8. Spalte ‚Attribut‘ umbenennen in ‚OA Repos_entry-no‘
+9. Spalte ‚ OA Repos_entry-no‘ -> Wert ersetzen: „ - Kopie“ ersetzen mit nichts (in Zelle sollte dann „Unpaywall[OA Repos].1“ usw. stehen (Hintergrund: Wert in Spalte ‚index‘ kennzeichnet Artikel, Wert in dieser Spalte kennzeichnet die Repo-Version pro Artikel – denn mitunter gibt es mehrere Repo-Versionen pro Artikel)
+10. Spalte ‚Wert‘ teilen: Spalte nach Trennzeichen teilen
+  * Benutzerdefiniert: Trennzeichen „ -- “ (mit Leerzeichen)
+  * Aufteilen: bei jedem Vorkommen des Zeichens
+  * Erweiterte Optionen: Aufteilen in Spalten
+
+11. Spalten umbenennen
+  * Wert.1 -> OA Repos_Evidence
+  * Wert.2 -> OA Repos_Host-type
+  * Wert.3 -> OA Repos_Landing-page
+  * Wert.4 -> OA Repos_PDF-Link
+  * Wert.5 -> OA Repos_License
+  * Wert.6 -> OA Repos_Version
+  * Wert.7 -> OA Repos_Repository
+
+12. Für die umbenannten Spalten: redundanten Wert ersetzen mit nichts -> zum Beispiel für Spalte ‚OA Repos_Host-type‘: Wert „Host-type: “ ersetzen mit nichts (in Zelle sollte dann „repository“ usw. stehen
+13. Jeweils Spalten ‚OA Repos_Landing-page‘ + ‚OA Repos_PDF-Link‘ duplizieren
+14. Jeweils neue Spalte ‚OA Repos_Landing-page - Kopie‘ bzw. ‚ OA Repos_PDF-Link - Kopie‘ : Spalte nach Trennzeichen teilen
+  * Benutzerdefiniert: Trennzeichen „/“ (ohne Leerzeichen)
+  * Aufteilen: bei jedem Vorkommen des Zeichens
+  * Erweiterte Optionen: Aufteilen in Spalten
+  * Spaltenzahl für Teilung: 3
+15. Spalte ‚OA Repos_Landing-page - Kopie.3‘ umbenennen in ‚OA Repos_Landing-page_Domain‘
+16. Spalte ‚OA Repos_PDF-Link - Kopie.3‘ umbenennen in ‚OA Repos_PDF-Link_Domain‘
+17. Spalten ‚…- Kopie.1‘ + ‚… - Kopie.2‘ löschen
+18. In Reiter „Spalte hinzufügen“ -> „Benutzerdefinierte Spalte“
+  * Neuer Spaltenname: OA-Repos_Domain
+  * Benutzerdefinierte Spaltenformel: `each if [#"OA Repos_Landing-page_Domain"] is null then [#"OA Repos_PDF-Link_Domain"] else [#"OA Repos_Landing-page_Domain"]`
+
+19.	Reiter „Start“ -> „Schließen & laden“
+
+
+
