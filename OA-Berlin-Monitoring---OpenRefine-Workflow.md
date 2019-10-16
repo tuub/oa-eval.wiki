@@ -442,7 +442,14 @@ value.replace(/[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]*@/,"xxx@")
 
 # Nacharbeiten Excel: Repo-Datei
 
-Was ist zu tun? auf Basis der finalen Datei und mithilfe von PowerQuery wir zusätzliche Excel-Datei mit gesondert aufbereiteten Repo-Daten (Spalte "Unpaywall[OA Repos]") erstellt
+**Was ist zu tun?** Auf Basis der finalen Datei „OABerlin2018_data.xlsx“ und mithilfe von PowerQuery zusätzliche Excel-Datei mit gesondert aufbereiteten Repo-Daten (Spalte "Unpaywall[OA Repos]") erstellen
+
+**Warum?** Unpaywall findet mitunter verschiedene OA-Versionen eines Artikels auf verschiedenen Repositorien. Besondere Aufbereitung der Daten ermöglicht granulare Auswertung für grünen OA-Anteil -> Fragen z.B.: Wie häufig wurde ein Artikel auf Repositorium abgelegt? Welche Repositorien werden besonders häufig benutzt?
+
+**Was wird gebraucht?** Anleitung erstellt für Microsoft Excel 2016 (auf Windows 10)
+
+
+Anleitung erstellt für Microsoft Excel 2016 (auf Windows 10)
 
 1. Excel öffnen -> Reiter „Daten“ -> „Neue Abfrage“ -> „Aus Datei“ -> „Aus Arbeitsmappe“ -> Datei + gewünschtes Tabellenblatt auswählen -> „Bearbeiten“
 2. Alle weiteren Schritte laufen im Power Query Editor!
