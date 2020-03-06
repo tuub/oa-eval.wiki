@@ -23,7 +23,7 @@ Most steps described here can be done manually. We recommend using [OpenRefine](
 ## document types
 
 * Data from InSpec? InSpec indexes arXiv. If you want to evaluate OA status for *published* articles only, you might want to exclude preprints from your list of articles (search/filter for "arXiv" in column `journals`)
-* In some databases you cannot exclude article types such as 'Editorial', 'Correction', 'Reply to' etc. Decide which kind of article types should be excluded (search/filter for respective trigger words in column `title`)
+* In some databases you cannot exclude article types such as 'Editorial', 'Correction', 'Reply to', 'Response to', 'Erratum', 'Comment', 'Letter to Editor', 'Retracted' etc. Decide which kind of article types should be excluded (search/filter for respective trigger words in column `title` and check carefully whether article should be excluded for formal reasons)
 
 ## journals, publisher
 
