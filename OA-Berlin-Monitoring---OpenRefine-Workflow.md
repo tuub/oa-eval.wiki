@@ -331,6 +331,8 @@ Einträge in 'Crossref license' nach und nach in Facette auswählen -> für Face
 
 **Unpaywall[bestOA.license]** -> Text facet
 
+**Unpaywall[bestOA.host_type]** -> Text facet -> filtern nach "publisher"
+
 Einträge in 'Unpaywall[bestOA.license]' nach und nach in Facette auswählen -> für Facette **licence** ggf. Eintrag anpassen + für Facette **license source** Eintrag "x" ersetzen mit "Unpaywall"
 
 
