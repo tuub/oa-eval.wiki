@@ -2,7 +2,7 @@ Vorgehen Berliner Open-Access-Monitoring allgemein:
 
 * Abfrage + Export externe Datenbanken
 * Zusammenführung der Daten + API-Abfragen mit Python-Skript (RIS-Dateien vorab prüfen + ggf. RIS-Konfig. anpassen) -> ausführliche Anleitung s. [Manual](https://github.com/tuub/oa-eval/blob/master/manual.pdf) => Skript gibt .txt aus (tab-separiert) 
-  - **Empfehlung: Unpaywall-Abfrage nicht über das Skript** ([s. Erläuterung](#unpaywall-abfragen))
+  - **Empfehlung: Unpaywall-Abfrage nicht über das Skript** ([s. Erläuterung](#unpaywall-api-abfragen))
 * weitere Datenaggregation und -bereinigung überwiegend mit [OpenRefine](http://openrefine.org) -> ausführliche Beschreibung auf dieser Seite (s. auch [Überblick Datenbereinigung](https://github.com/tuub/oa-eval/wiki/Data-cleaning))
 
 **Hinweise allgemein**
