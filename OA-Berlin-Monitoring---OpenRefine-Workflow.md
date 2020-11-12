@@ -253,6 +253,8 @@ falls ein Artikel über mehrere Berliner Repos verfügbar: Domains mit Trennzeic
 ## Lizenzangaben
 
 * Ziel ist standardisierter Eintrag in Spalte 'licence' (Kurzform, etwa "CC BY"), auf deren Basis später einerseits OA-Status und Daten insgesamt ausgewertet werden können!
+* für uns nur relevant: CC-Lizenzen (Bsp. ACS für <https://pubs.acs.org/page/policy/authorchoice_ccby_termsofuse.html> unklar, wie dies juristisch zu bewerten ist. daher zählen wir diese Artikel nicht als CC-Artikel, Lizenzangabe wird nicht übernommen)
+* Reihenfolge im Folgenden relevant: erst Angaben DOAJ, dann ggf. Crossref und dann Unpaywall auswerten -> womöglich gibt es Diskrepanz DOAJ/Unpaywall -- dann "schlägt" Angabe in Unpaywall die Angabe aus DOAJ
 
 ### a) Hilfsspalten, konsolidieren
 
@@ -283,7 +285,7 @@ forEach(value.parseJson().message.license,v,
 * Beispiel 1 für Ausgabe: `content-version: vor -- http://pubs.acs.org/page/policy/authorchoice_termsofuse.html`
 * Beispiel 2 für Ausgabe: `content-version: tdm -- https://www.elsevier.com/tdm/userlicense/1.0/ || content-version: vor -- http://creativecommons.org/licenses/by-nc-nd/4.0/`
 
-* es kann nun jede Menge Noise geben -- wir interessieren uns nur für CC-Lizenzen für die Verlagsversion (`content-version: vor`)
+* es kann nun jede Menge Noise geben -- wir interessieren uns nur für CC-Lizenzen für die Verlagsversion (`content-version: vor`). (Leider geben nicht alle Verlage es schemakonform an - wenn `content-version: unspecified` kann man zunächst davon ausgehen, dass sich Angabe auch auf Verlagsversion bezieht.)
 * also erst neue leere Spalte 'Crossref license' anlegen
 * dann **CR-lic** filtern nach CC-Lizenzen -> check, dass Lizenz für Verlagsversion gilt -> Lizenz-URL in Spalte 'Crossref license' übernehmen + überflüssige Angaben bereinigen (final sollte hier nur z.B. "http://creativecommons.org/licenses/by/4.0/" stehen
 
@@ -293,7 +295,7 @@ forEach(value.parseJson().message.license,v,
 
 **license source** -> Text facet
 
-**license source** Eintrag "x" ersetzen mit "Crossref"
+**license source** vorhandenen Eintrag (z.B. "x", ggf. auch "DOAJ") ersetzen mit "Crossref"
 
 * Eintrag in Spalte 'licence' übertragen:
 
@@ -333,7 +335,7 @@ Einträge in 'Crossref license' nach und nach in Facette auswählen -> für Face
 
 **Unpaywall[bestOA.host_type]** -> Text facet -> filtern nach "publisher"
 
-Einträge in 'Unpaywall[bestOA.license]' nach und nach in Facette auswählen -> für Facette **licence** ggf. Eintrag anpassen + für Facette **license source** Eintrag "x" ersetzen mit "Unpaywall"
+Einträge in 'Unpaywall[bestOA.license]' nach und nach in Facette auswählen -> für Facette **licence** ggf. Eintrag anpassen + für Facette **license source** vorhandenen Eintrag (z.B. "x", ggf. auch "DOAJ") ersetzen mit "Unpaywall"
 
 
 ## Normalisierung
