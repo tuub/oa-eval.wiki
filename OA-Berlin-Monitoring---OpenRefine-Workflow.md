@@ -254,7 +254,7 @@ falls ein Artikel über mehrere Berliner Repos verfügbar: Domains mit Trennzeic
 
 * Ziel ist standardisierter Eintrag in Spalte 'licence' (Kurzform, etwa "CC BY"), auf deren Basis später einerseits OA-Status und Daten insgesamt ausgewertet werden können!
 * für uns nur relevant: CC-Lizenzen (Bsp. ACS für <https://pubs.acs.org/page/policy/authorchoice_ccby_termsofuse.html> unklar, wie dies juristisch zu bewerten ist. daher zählen wir diese Artikel nicht als CC-Artikel, Lizenzangabe wird nicht übernommen)
-* Reihenfolge im Folgenden relevant: erst Angaben DOAJ, dann ggf. Crossref und dann Unpaywall auswerten -> womöglich gibt es Diskrepanz DOAJ/Unpaywall -- dann "schlägt" Angabe in Unpaywall die Angabe aus DOAJ
+* Reihenfolge im Folgenden relevant: erst Angaben DOAJ, dann ggf. Crossref und dann Unpaywall auswerten -> womöglich gibt es Diskrepanz DOAJ/Unpaywall/Crossref -- dann Prio für uns 1) Crossref, 2) Unpaywall, 3) DOAJ (d.h. Angabe in Unpaywall "schlägt" Angabe in DOAJ, aber Crossref "schlägt" Angabe aus Unpaywall). *Ausnahme* Angabe 'pd' in Unpaywall (s. Erläuterung unten)
 
 ### a) Hilfsspalten, konsolidieren
 
@@ -319,6 +319,7 @@ Einträge in 'Crossref license' nach und nach in Facette auswählen -> für Face
 ### d) Unpaywall-Daten auslesen
 
 * In Unpaywall wird Lizenz "nur" in Kurzform ausgegeben (z.B. "CC BY" statt Lizenz-URL). Mitunter findet man in Unpaywall Angabe "implied-oa" (vgl. [Unpaywall-Doku](http://unpaywall.org/data-format)) oder Angabe Lizenz fehlt -- und findet in Crossref dann doch CC-Lizenz. Das lag in Vergangenheit häufig daran, dass Verlage die Lizenzangabe in Crossref-Feld ausgeben, das dafür nicht vorgesehen ist (insbes. RSC -- in Feld 'assertion' statt in 'license', s. auch [Crossref-Doku](https://github.com/CrossRef/rest-api-doc)) oder Unpaywall konnte aus anderen Gründen Lizenzinfo nicht verarbeiten.
+* Achtung bei Angabe 'pd': in Vergangenheit mehrfach Fälle, in denen Unpaywall fälschlich einen Artikel als "public domain" markiert hat. Wenn wir sonst keine Lizenzangaben (Crossref) haben, sind diese Fälle ggf. manuell zu prüfen, wenn Daten sehr sauber sein sollen
 * Daten auslesen:
 
 **Unpaywall** -> Edit column -> Add column based on this column -> **Unpaywall[bestOA.license]**
