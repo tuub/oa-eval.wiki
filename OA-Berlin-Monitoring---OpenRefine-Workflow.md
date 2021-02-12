@@ -400,6 +400,13 @@ b) **OA status = green** -> *dafür relevant, dass vorab Einträge in Spalte 'Un
 * **Notiz ergänzen**: für Artikel mit Status "hybrid" bzw. "green" -> in Spalte 'notes' Eintrag "Identified via Unpaywall." ergänzen
 * alle anderen einheitlich markieren - in Vorjahren Angabe "None", für Auswertung sinnvoll wäre auch "closed"
 
+c) Plausibilitätscheck: alle CC-Artikel korrekt als OA-Artikel erkannt?
+
+Einträge für `license = CC*` + `OA status = closed` ? 
+
+* tritt dann auf, wenn in Crossref CC-Lizenz erfasst, aber Unpaywall Artikel nicht als OA / CC-Lizenz erkannt hat
+* Eintrag manuell ändern: OA status = "hybrid" -> in Spalte 'notes' ggf. Eintrag "Identified via Crossref." ergänzen (sofern noch nicht vorhanden)
+
 ## Institution corresponding author
 
 * Skript analysiert Affiliationsangaben für corresponding author auf Basis der Namensformen, die pro Inst. in Skript angesetzt werden -- bzw. Inst. wurde manuell ermittelt ('docstobechecked.txt') -> in Spalte **found name variant** wird Kurzform der jeweiligen Inst. ausgegeben (z.B. "FU") - bzw. "None"
