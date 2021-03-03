@@ -405,7 +405,8 @@ c) Plausibilitätscheck: alle CC-Artikel korrekt als OA-Artikel erkannt?
 Einträge für `license = CC*` + `OA status = closed` ? 
 
 * tritt dann auf, wenn in Crossref CC-Lizenz erfasst, aber Unpaywall Artikel nicht als OA / CC-Lizenz erkannt hat
-* Eintrag manuell ändern: OA status = "hybrid" -> in Spalte 'notes' ggf. Eintrag "Identified via Crossref." ergänzen (sofern noch nicht vorhanden)
+* Empfehlung: Artikel einzeln prüfen (sehr wahrscheinlich nur wenige Fälle)
+* **Eintrag manuell ändern**: 'OA status' = "hybrid" -> in Spalte 'notes' ggf. Eintrag "Identified via Crossref." ergänzen (sofern noch nicht vorhanden)
 
 ## Institution corresponding author
 
