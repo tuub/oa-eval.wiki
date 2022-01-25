@@ -37,7 +37,7 @@ CODE xyz
 * Datenbanken SciFinder, InSpec indexieren auch arXiv-Preprints -- reine Preprints jedoch nicht Teil der Untersuchung => rausfiltern: Spalte 'journal' filtern nach "arXiv" + in 'edit' Notiz ergänzen 'delete (arXiv)'
 * in IEEE-Export fehlt mitunter Angabe Verlag -> Spalte 'databaseID' filtern nach "IEEE" + in 'publisher' prüfen, ob Angabe Verlag vorhanden (ggf. manuell "Institute of Electrical and Electronics Engineers (IEEE)" eintragen)
 * in Datenbankergebnissen mitunter auch Dokumententypen enthalten, die nicht Gegenstand der Untersuchung sind (book chapter) => rausfiltern: Spalte 'DOI' filtern nach "978" (ggf. cross-check via Spalte 'journal': wirklich Buchkapitel?) + in 'edit' Notiz ergänzen 'delete (book chapter)'
-* gewisse Artikeltypen nicht relevant -> Einigung in Vorjahren: "Correction", "Editorial" ausschließen -- "Comment...", "Reply...", "Response..." behalten => Spalte 'title' suchen nach "Correction", "Editorial" + Titel prüfen, ob Suchwörter nicht zufällig vorkommen + in 'edit' Notiz ergänzen 'delete (Correction/Editorial)'
+* gewisse Artikeltypen nicht relevant -> Einigung in Vorjahren: "Correction" (synonym "Corrigendum"), "Editorial" ausschließen -- "Comment...", "Reply...", "Response..." behalten => Spalte 'title' suchen nach "Correction", "Editorial" + Titel prüfen, ob Suchwörter nicht zufällig vorkommen + in 'edit' Notiz ergänzen 'delete (Correction/Editorial)'
 * als XLSX speichern und Datei in OR importieren
 
 # OpenRefine
